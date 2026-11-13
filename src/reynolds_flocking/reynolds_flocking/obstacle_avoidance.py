@@ -4,7 +4,7 @@
 # we look at the map (the same black-and-white bitmap that Stage uses) and
 # check if there is a wall at some point in front of the robot.
 #
-# Two methods from the lecture are implemented, so they can be compared:
+# Two methods from the lecture are implemented:
 #
 #   1) "steer" - Steer to avoid (Reynolds' preferred method)
 #        - Look ahead along the direction of travel, inside a tube that is

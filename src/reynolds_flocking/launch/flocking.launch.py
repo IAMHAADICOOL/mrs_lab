@@ -47,7 +47,17 @@ def generate_launch_description():
         ],
     )
 
+    # Draws the way of every robot as a line in RViz (/robot_X/path)
+    path_publisher = Node(
+        package='reynolds_flocking',
+        executable='path_publisher',
+        name='path_publisher',
+        output='screen',
+        parameters=[{'num_robots': num_robots}],
+    )
+
     return LaunchDescription([
         params_file_argument,
         flocking_node,
+        path_publisher,
     ])

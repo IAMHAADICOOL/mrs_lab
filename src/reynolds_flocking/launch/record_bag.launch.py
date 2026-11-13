@@ -31,11 +31,12 @@ def generate_launch_description():
         default_value='my_test',
         description='Name of the bag. It must not exist yet')
 
-    # Commanded velocity, position, and the acceleration of every rule
+    # Commanded velocity, position, and the acceleration of every rule,
+    # plus the goal (/goal_pose) for the centroid plot and the map for the trajectory plot
     record_bag = ExecuteProcess(
         cmd=['ros2', 'bag', 'record',
              '-o', PathJoinSubstitution([bags_folder, LaunchConfiguration('bag_name')]),
-             '-e', '/robot_[0-9]+/(cmd_vel|odom|flocking/.*)'],
+             '-e', '/robot_[0-9]+/(cmd_vel|odom|flocking/.*)|/goal_pose|/map$'],
         output='screen')
 
     return LaunchDescription([

@@ -6,6 +6,7 @@
 #     ros2 run reynolds_flocking plot_flocking --bag_name my_test --plot_folder ~/my_plots
 #     ros2 run reynolds_flocking plot_flocking --bag_name my_test --show
 #     ros2 run reynolds_flocking plot_flocking --bag_folder ~/somewhere/my_test
+#     ros2 run reynolds_flocking plot_flocking --bag_name my_test --map_name simple_maze_10x10
 #
 # --bag_name looks in <log_folder>/bags. log_folder is set in flocking_params.yaml.
 #
@@ -14,6 +15,13 @@
 #     velocities_all_robots.png  commanded vs. actual vx and vy of every robot
 #     velocity_robot_X.png       commanded vs. actual vx and vy of one robot
 #     accelerations_robot_X.png  separation, alignment, cohesion, obstacle and total
+#     trajectories_on_map.png    the way of every robot drawn on the map
+#     centroid_to_goal.png       distance of the swarm centroid to the goal, and the
+#                                velocity of the centroid (only if the bag has a goal)
+#
+# The map for trajectories_on_map.png is the map recorded in the bag. For an
+# old bag without a map, it is map_name from sphero_stage's launch_params.yaml,
+# or the one you give with --map_name.
 #
 # Actual velocity:
 #     Stage repeats the commanded velocity in the twist part of /robot_X/odom,
@@ -25,10 +33,12 @@ import math
 import os
 
 import matplotlib
+import numpy
 import rosbag2_py
 import yaml
 
 from ament_index_python.packages import get_package_share_directory
+from PIL import Image
 from rclpy.serialization import deserialize_message
 from rosidl_runtime_py.utilities import get_message
 
@@ -67,7 +77,11 @@ def yaw_from_odom(message):
 
 
 def read_bag(bag_folder):
-    """Returns a dictionary: robot_id -> all the data of that robot."""
+    """Returns three things:
+        robots:  dictionary robot_id -> all the data of that robot
+        goals:   list of goals, each one is [time, x, y]
+        bag_map: the map recorded in the bag as (picture, resolution, origin), or None
+    """
     reader = rosbag2_py.SequentialReader()
     reader.open(rosbag2_py.StorageOptions(uri=bag_folder, storage_id=''),
                 rosbag2_py.ConverterOptions('', ''))
@@ -77,9 +91,32 @@ def read_bag(bag_folder):
         message_classes[topic.name] = get_message(topic.type)
 
     robots = {}
+    goals = []
+    bag_map = None
     while reader.has_next():
         topic_name, raw_data, time_nanoseconds = reader.read_next()
         seconds = time_nanoseconds / 1000000000.0
+
+        # The map of the simulation
+        if topic_name == '/map':
+            map_message = deserialize_message(raw_data, message_classes[topic_name])
+            walls = numpy.array(map_message.data).reshape(map_message.info.height, map_message.info.width) >= 50
+            picture = numpy.where(walls, 0, 255)
+            # The first row of the message is the bottom of the map, a picture starts at the top
+            bag_map = (numpy.flipud(picture), map_message.info.resolution,
+                       [map_message.info.origin.position.x, map_message.info.origin.position.y])
+            continue
+
+        # The goal clicked in RViz
+        if topic_name == '/goal_pose':
+            goal_message = deserialize_message(raw_data, message_classes[topic_name])
+            goal_x = goal_message.pose.position.x
+            goal_y = goal_message.pose.position.y
+            # A goal that was sent twice in a row counts only once
+            if len(goals) > 0 and goals[-1][1] == goal_x and goals[-1][2] == goal_y:
+                continue
+            goals.append([seconds, goal_x, goal_y])
+            continue
 
         # A topic name looks like /robot_3/cmd_vel or /robot_3/flocking/alignment.
         # Splitting at '/' gives ['', 'robot_3', 'flocking', 'alignment']
@@ -112,7 +149,7 @@ def read_bag(bag_folder):
             robot[name + '_x'].append(message.vector.x)
             robot[name + '_y'].append(message.vector.y)
 
-    return robots
+    return robots, goals, bag_map
 
 
 def compute_actual_velocity(robot):
@@ -155,7 +192,7 @@ def remove_data_after_last_command(robots):
         robot['actual_vy'] = kept_vy
 
 
-def shift_all_times(robots):
+def shift_all_times(robots, goals):
     """Make time 0 the moment of the first velocity command."""
     start_time = None
     for robot in robots.values():
@@ -172,9 +209,40 @@ def shift_all_times(robots):
                     shifted_times.append(value - start_time)
                 robot[name] = shifted_times
 
+    for goal in goals:
+        goal[0] = goal[0] - start_time
+
 
 def length(x, y):
     return math.sqrt(x * x + y * y)
+
+
+def last_command_time(robots):
+    """Time of the last velocity command. After that the node was stopped."""
+    end_time = 0.0
+    for robot in robots.values():
+        if len(robot['command_time']) > 0 and robot['command_time'][-1] > end_time:
+            end_time = robot['command_time'][-1]
+    return end_time
+
+
+def read_map_name():
+    """The map of the simulation, from sphero_stage's launch_params.yaml."""
+    package_folder = get_package_share_directory('sphero_stage')
+    with open(os.path.join(package_folder, 'launch', 'launch_params.yaml'), 'r') as settings_file:
+        settings = yaml.safe_load(settings_file)
+    return settings['map_name']
+
+
+def read_map(map_name):
+    """The picture of the map (0 = black = wall, 255 = white = free), the size of
+    one pixel in metres and the world position of the bottom-left corner."""
+    package_folder = get_package_share_directory('sphero_stage')
+    map_folder = os.path.join(package_folder, 'config', 'maps', map_name)
+    with open(os.path.join(map_folder, map_name + '.yaml'), 'r') as map_file:
+        map_info = yaml.safe_load(map_file)
+    picture = Image.open(os.path.join(map_folder, map_info['image'])).convert('L')
+    return numpy.array(picture), map_info['resolution'], map_info['origin']
 
 
 def plot_all_velocities(robots, output_folder, pyplot):
@@ -278,12 +346,116 @@ def plot_accelerations(robots, robot_id, output_folder, pyplot):
     return path
 
 
+def plot_trajectories_on_map(robots, goals, map_info, map_title, output_folder, pyplot):
+    """The way of every robot, drawn on the picture of the map."""
+    picture, resolution, origin = map_info
+    pixel_rows, pixel_columns = picture.shape
+    extent = [origin[0], origin[0] + pixel_columns * resolution,
+              origin[1], origin[1] + pixel_rows * resolution]
+
+    end_time = last_command_time(robots)
+    figure, axis = pyplot.subplots(figsize=(8, 8))
+    axis.imshow(picture, cmap='gray', vmin=0, vmax=255, extent=extent, origin='upper')
+
+    robot_ids = sorted(robots.keys())
+    for index in range(len(robot_ids)):
+        robot = robots[robot_ids[index]]
+        x_values = []
+        y_values = []
+        for k in range(len(robot['odom_time'])):
+            if robot['odom_time'][k] >= 0.0 and robot['odom_time'][k] <= end_time:
+                x_values.append(robot['odom_x'][k])
+                y_values.append(robot['odom_y'][k])
+        color = pyplot.cm.tab10(index % 10)
+        axis.plot(x_values, y_values, color=color, linewidth=1.0)
+        axis.plot(x_values[0], y_values[0], 'o', color=color, markersize=5, markeredgecolor='black')
+        axis.plot(x_values[-1], y_values[-1], '^', color=color, markersize=6, markeredgecolor='black')
+
+    for goal in goals:
+        axis.plot(goal[1], goal[2], '*', color='gold', markersize=18, markeredgecolor='black')
+
+    axis.plot([], [], 'o', color='white', markeredgecolor='black', label='start')
+    axis.plot([], [], '^', color='white', markeredgecolor='black', label='end')
+    if len(goals) > 0:
+        axis.plot([], [], '*', color='gold', markeredgecolor='black', markersize=12, label='goal')
+    axis.legend(loc='upper right', fontsize=9)
+    axis.set_xlabel('x [m]')
+    axis.set_ylabel('y [m]')
+    axis.set_title('Trajectories on ' + map_title)
+    figure.tight_layout()
+    path = os.path.join(output_folder, 'trajectories_on_map.png')
+    figure.savefig(path, dpi=200)
+    return path
+
+
+def plot_centroid_and_goal(robots, goals, output_folder, pyplot):
+    """Top: distance of the swarm centroid to the goal.
+    Bottom: velocity of the centroid, which is the mean velocity of all robots."""
+    end_time = last_command_time(robots)
+    times = numpy.arange(0.0, end_time, 0.1)
+
+    # The centroid is the average position of all robots
+    centroid_x = numpy.zeros(len(times))
+    centroid_y = numpy.zeros(len(times))
+    for robot in robots.values():
+        centroid_x = centroid_x + numpy.interp(times, robot['odom_time'], robot['odom_x'])
+        centroid_y = centroid_y + numpy.interp(times, robot['odom_time'], robot['odom_y'])
+    centroid_x = centroid_x / len(robots)
+    centroid_y = centroid_y / len(robots)
+
+    # Its velocity is how fast its position changes (the mean of all velocities)
+    velocity_x = numpy.gradient(centroid_x, times)
+    velocity_y = numpy.gradient(centroid_y, times)
+    speed = numpy.sqrt(velocity_x * velocity_x + velocity_y * velocity_y)
+
+    # The goal that counts at each time is the newest goal sent so far
+    goal_x = numpy.full(len(times), numpy.nan)
+    goal_y = numpy.full(len(times), numpy.nan)
+    for goal in goals:
+        goal_x[times >= goal[0]] = goal[1]
+        goal_y[times >= goal[0]] = goal[2]
+    distance = numpy.sqrt((centroid_x - goal_x) ** 2 + (centroid_y - goal_y) ** 2)
+
+    figure, axes = pyplot.subplots(2, 1, figsize=(9, 6.5), sharex=True)
+    axes[0].plot(times, distance, color='tab:blue', linewidth=2.0)
+    axes[0].set_ylabel('distance centroid - goal [m]')
+    axes[0].set_ylim(bottom=0.0)
+
+    axes[1].plot(times, speed, color='black', linewidth=2.0, label='speed of the centroid')
+    axes[1].plot(times, velocity_x, color='tab:blue', linewidth=1.0, label='vx')
+    axes[1].plot(times, velocity_y, color='tab:orange', linewidth=1.0, label='vy')
+    axes[1].set_ylabel('velocity of the centroid [m/s]')
+    axes[1].set_xlabel('time [s]')
+    axes[1].legend(loc='upper right', fontsize=9)
+
+    # A dashed line wherever a new goal was sent
+    for goal in goals:
+        if goal[0] > 0.0:
+            axes[0].axvline(goal[0], color='gray', linestyle='--')
+            axes[1].axvline(goal[0], color='gray', linestyle='--')
+    for axis in axes:
+        axis.grid(True)
+        axis.set_xlim(left=0.0)
+    figure.suptitle('Swarm centroid: distance to the goal and velocity')
+    figure.tight_layout()
+    path = os.path.join(output_folder, 'centroid_to_goal.png')
+    figure.savefig(path, dpi=200)
+
+    # A short summary of the last two seconds of the run
+    last = times >= (end_time - 2.0)
+    print('Centroid, last 2 s: distance to goal %.2f m, speed %.3f m/s'
+          % (numpy.nanmean(distance[last]), numpy.mean(speed[last])))
+    return path
+
+
 def main():
     parser = argparse.ArgumentParser(description='Plot a flocking run from a ROS 2 bag')
     parser.add_argument('--bag_name', default=None, help='name of a bag in <log_folder>/bags')
     parser.add_argument('--bag_folder', default=None, help='full path of a bag saved somewhere else')
     parser.add_argument('--robot', type=int, default=0, help='robot used for the detailed plots')
     parser.add_argument('--show', action='store_true', help='open the plot windows')
+    parser.add_argument('--map_name', default=None,
+                        help='map for the trajectory plot (default: map_name in launch_params.yaml)')
     parser.add_argument('--plot_folder', default=None,
                         help='folder for the pictures (default: <log_folder>/plots/<bag name>)')
     arguments = parser.parse_args()
@@ -302,7 +474,7 @@ def main():
         bag_folder = os.path.abspath(os.path.expanduser(arguments.bag_folder)).rstrip('/')
     print('Reading ' + bag_folder)
 
-    robots = read_bag(bag_folder)
+    robots, goals, bag_map = read_bag(bag_folder)
     if arguments.robot not in robots:
         print('Robot ' + str(arguments.robot) + ' is not in the bag')
         return
@@ -310,7 +482,7 @@ def main():
     for robot in robots.values():
         compute_actual_velocity(robot)
     remove_data_after_last_command(robots)
-    shift_all_times(robots)
+    shift_all_times(robots, goals)
 
     if arguments.plot_folder is None:
         output_folder = os.path.join(log_folder, 'plots', os.path.basename(bag_folder))
@@ -322,6 +494,20 @@ def main():
     saved_files.append(plot_all_velocities(robots, output_folder, pyplot))
     saved_files.append(plot_one_robot_velocity(robots, arguments.robot, output_folder, pyplot))
     saved_files.append(plot_accelerations(robots, arguments.robot, output_folder, pyplot))
+
+    if bag_map is not None and arguments.map_name is None:
+        map_info = bag_map
+        map_title = 'the recorded map'
+    else:
+        map_title = arguments.map_name
+        if map_title is None:
+            map_title = read_map_name()
+        map_info = read_map(map_title)
+    saved_files.append(plot_trajectories_on_map(robots, goals, map_info, map_title, output_folder, pyplot))
+    if len(goals) > 0:
+        saved_files.append(plot_centroid_and_goal(robots, goals, output_folder, pyplot))
+    else:
+        print('No /goal_pose in the bag, so there is no centroid plot')
 
     print('Saved plots:')
     for path in saved_files:

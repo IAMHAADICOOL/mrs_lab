@@ -1,12 +1,25 @@
-map_name: 'empty_10x10'    # Base name of the map
+# Lab 2 maps: empty (empty_10x10), test (test_10x10), simple (simple_maze_10x10), hard (hard_maze_10x10).
+# The comment after each value says which maps it is for. A commented-out line below is the value for the other
+# maps: comment out the active line and comment in that one. center_x and center_y go together as a pair.
+map_name: 'test_10x10'    # Base name of the map
+# map_name: 'empty_10x10'
+# map_name: 'simple_maze_10x10'
+# map_name: 'hard_maze_10x10'
 num_of_robots: 10           # Number of robots to spawn
 distribution: 'circle'        # One of the options from 'distribution_list'
 
 distribution_list:
   circle:                   # If selected, this option will spawn 'num_of_robots'
-    center_x: 0             # robots evenly distributed in a circle centered in
-    center_y: 0             # 'center_x' and 'center_y' with radius of 'radius'.
-    radius: 1
+                            # robots evenly distributed in a circle centered in
+                            # 'center_x' and 'center_y' with radius of 'radius'.
+    center_x: 0             # empty, test
+    center_y: 0             # empty, test
+    # center_x: -2.5        # simple
+    # center_y: -1.2        # simple
+    # center_x: -1.5        # hard
+    # center_y: 0           # hard
+    radius: 0.6             # test, simple, hard
+    # radius: 1.0           # empty
 
   line:
     center_x: 0             # If selected, this option will spawn 'num_of_robots'

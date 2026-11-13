@@ -1,38 +1,54 @@
 # Parameters for the Reynolds flocking node.
 # num_robots is NOT set here: the launch file reads it from
 # sphero_stage/launch/launch_params.yaml so both always match.
+#
+# Lab 2 maps: empty (empty_10x10), test (test_10x10), simple (simple_maze_10x10), hard (hard_maze_10x10).
+# The comment after "|" says which maps the value is for. A commented-out line below is the value for the other
+# maps: comment out the active line and comment in that one.
 
 reynolds_flocking:
   ros__parameters:
     control_rate: 20.0              # control steps per second (dt = 1 / control_rate)
 
     # Neighbourhood (what a robot can "see")
-    neighbour_radius: 1.0           # metres
-    fov_degrees: 270.0              # field of view, 360 = sees all around, 270 = blind spot behind
+    # neighbour_radius: 1.0           # metres | empty, test, simple
+    neighbour_radius: 2.0         # metres | hard
+    fov_degrees: 360.0              # field of view, 360 = sees all around. Lab 1 report: 270 (blind spot behind)
 
     # Reynolds rule weights (c_s, c_a, c_c in the lecture formula)
-    weight_separation: 0.06         # c_s, push away from neighbours
+    weight_separation: 0.12         # c_s, push away from neighbours. Lab 1 default was 0.06
     weight_alignment: 1.0           # c_a, match neighbours' velocity
-    weight_cohesion: 0.5            # c_c, move to neighbours' centre
+    weight_cohesion: 0.65            # c_c, move to neighbours' centre
     separation_distance_power: 3.0  # 2.0 = lecture formula (push ~ 1/d), 3.0 = push ~ 1/d^2 (stiffer, chosen)
 
     # Robot limits (what a real robot could do)
-    max_speed: 0.3                  
+    max_speed: 0.3
     min_speed: 0.15                 # robots never stop (like birds)
-    max_acceleration: 0.5         
+    max_acceleration: 1.0           # m/s^2. Lab 1 default was 0.5
     initial_speed: 0.15             # size of the random start velocity
     random_seed: 42                 # same seed = same run every time
 
     # Obstacle (wall) avoidance
-    obstacle_mode: 'steer'          # 'steer' (steer to avoid), 'field' (force field) or 'none'
-    weight_obstacle: 1.0            # strength of the obstacle acceleration (m/s^2)
-    look_ahead: 0.8                 # steer: how far ahead the robot looks (m)
-    clearance: 0.15                 # steer: half width of the tube in front of the robot (m)
-    touch_distance: 0.2             # steer: touch sensor range (m)
-    field_width: 0.25               # field: distance where the push is strongest (m)
+    # obstacle_mode: 'steer'          # steer (steer to avoid) | all maps
+    obstacle_mode: 'field'        # field (force field) | all maps
+    # obstacle_mode: 'none'         # no avoidance, only for testing
+    weight_obstacle: 1.0            # strength of the obstacle acceleration (m/s^2) | all maps, steer and field
+    look_ahead: 1.2                 # steer: how far ahead the robot looks (m) | all maps
+    clearance: 0.15                 # steer: half width of the tube in front of the robot (m) | all maps
+    touch_distance: 0.3             # steer: touch sensor range (m) | all maps
+    field_width: 0.15               # field: distance where the push is strongest (m) | empty, test, simple
+    # field_width: 0.10             # field | hard
 
     # How the accelerations are combined
     combine_mode: 'weighted_sum'    # 'weighted_sum' or 'priority'
+
+    # Navigation to a goal. The goal is given on the topic /goal_pose (the
+    # "2D Goal Pose" button in RViz). Without a goal this part is off.
+    goal_mode: 'path'              # 'straight' (straight line, can get trapped by walls) or 'path' (walking distance around walls)
+    weight_goal: 1.0                # how fast a robot changes towards its desired velocity (1/s) | all maps
+    slow_radius: 1.5                # slow down inside this distance to the goal (m) | all maps
+    stop_radius: 0.1                # desired speed is 0 inside this distance (m) | all maps
+    wall_margin: 0.2                # path mode: the route keeps this far from walls (m) | all maps
 
 # Where bags and plots are saved. record_bag.launch.py saves bags in
 # <log_folder>/bags and plot_flocking saves plots in <log_folder>/plots

@@ -24,6 +24,7 @@ setup(
     entry_points={
         'console_scripts': [
             'flocking_node = reynolds_flocking.flocking_node:main',
+            'path_publisher = reynolds_flocking.path_publisher:main',
             'plot_flocking = reynolds_flocking.plot_flocking:main',
         ],
     },

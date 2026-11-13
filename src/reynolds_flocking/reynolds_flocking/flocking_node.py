@@ -19,8 +19,9 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 
-from geometry_msgs.msg import Twist, Vector3Stamped
-from nav_msgs.msg import OccupancyGrid, Odometry
+from geometry_msgs.msg import PoseStamped, Twist, Vector3Stamped
+from nav_msgs.msg import OccupancyGrid, Odometry, Path
+from visualization_msgs.msg import MarkerArray
 
 from reynolds_flocking.reynolds_rules import RobotState
 from reynolds_flocking.reynolds_rules import find_neighbours
@@ -33,6 +34,12 @@ from reynolds_flocking.obstacle_avoidance import ObstacleMap
 from reynolds_flocking.obstacle_avoidance import steer_to_avoid
 from reynolds_flocking.obstacle_avoidance import touch_sensor
 from reynolds_flocking.obstacle_avoidance import force_field
+from reynolds_flocking.navigation import PathField
+from reynolds_flocking.navigation import goal_rule
+from reynolds_flocking.navigation import straight_to_goal
+from reynolds_flocking.navigation import build_heat_map_message
+from reynolds_flocking.navigation import build_route_message
+from reynolds_flocking.navigation import build_goal_markers
 
 
 class FlockingNode(Node):
@@ -68,11 +75,23 @@ class FlockingNode(Node):
 
         self.combine_mode = self.declare_parameter('combine_mode', 'weighted_sum').value
 
+        self.goal_mode = self.declare_parameter('goal_mode', 'straight').value
+        self.weight_goal = self.declare_parameter('weight_goal', 1.0).value
+        self.slow_radius = self.declare_parameter('slow_radius', 1.5).value
+        #  A larger slow_radius means a gentler, longer approach. A smaller one means a late, hard brake.
+        self.stop_radius = self.declare_parameter('stop_radius', 0.1).value
+        # Each robot uses its own distance, not the centroid's. The swarm ends as a cluster, 
+        # because separation keeps the robots from stacking on one point
+        self.wall_margin = self.declare_parameter('wall_margin', 0.2).value
+        # It becomes ceil(0.2 / 0.05) = 4 cells.
+        # Every free cell within a 4-cell disc of any wall cell is marked "near wall".
+        # In Dijkstra, a step into a near-wall cell costs 4× more (NEAR_WALL_COST_FACTOR).
+
         # Time between two control steps, in seconds (dt in v = v + a * dt)
         self.dt = 1.0 / self.control_rate
 
         
-        # 2. Create one RobotState for every robot
+        # Create one RobotState for every robot
         self.robots = []
         for robot_id in range(self.num_robots):
             self.robots.append(RobotState(robot_id))
@@ -80,12 +99,21 @@ class FlockingNode(Node):
         # The map is received later on the /map topic
         self.obstacle_map = None
 
+        # The goal is received on the topic /goal_pose (the "2D Goal Pose"
+        # button in RViz). Until then there is no goal and the swarm flocks freely.
+        self.goal_x = None
+        self.goal_y = None
+        self.path_field = None
+        self.heat_map_message = None
+        # pathfield is PathField object used by robot to navigate
+        # heat_map_message is OccupancyGrid message published to /flocking/path_field for RViz visualization
+
         # The robots start standing still, so they have no direction yet.
         # We give each one a small random velocity once all odom has arrived.
         self.started = False
         self.random_generator = random.Random(self.random_seed)
 
-        # 3. Publishers and subscribers for every robot
+        # Publishers and subscribers for every robot
         self.velocity_publishers = []
         self.separation_publishers = []
         self.alignment_publishers = []
@@ -123,6 +151,13 @@ class FlockingNode(Node):
         map_qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
         map_qos.reliability = ReliabilityPolicy.RELIABLE
         self.create_subscription(OccupancyGrid, '/map', self.map_callback, map_qos)
+
+        # Goal in, pictures for RViz out
+        self.create_subscription(PoseStamped, '/goal_pose', self.goal_callback, 10)
+        self.heat_map_publisher = self.create_publisher(OccupancyGrid, '/flocking/path_field', 1)
+        self.route_publisher = self.create_publisher(Path, '/flocking/route', 1)
+        self.marker_publisher = self.create_publisher(MarkerArray, '/flocking/goal_markers', 1)
+        self.create_timer(0.5, self.publish_visuals)
 
         # Timer: call control_step() 'control_rate' times per second
         self.create_timer(self.dt, self.control_step)
@@ -165,6 +200,65 @@ class FlockingNode(Node):
         self.get_logger().info(
             'Map received: ' + str(msg.info.width) + ' x ' + str(msg.info.height)
             + ' cells, ' + str(msg.info.resolution) + ' m per cell')
+
+    def goal_callback(self, msg):
+        """A new goal was clicked in RViz (or published). Only x and y are used."""
+        if msg.header.frame_id != 'map' and msg.header.frame_id != '':
+            self.get_logger().warn('Goal ignored: its frame is ' + msg.header.frame_id + ', it must be map')
+            return
+        if self.obstacle_map is None:
+            self.get_logger().warn('Goal ignored: no map received yet')
+            return
+
+        goal_x = msg.pose.position.x
+        goal_y = msg.pose.position.y
+        if self.obstacle_map.is_wall(goal_x, goal_y):
+            self.get_logger().warn('Goal ignored: (' + str(round(goal_x, 2)) + ', '
+                                   + str(round(goal_y, 2)) + ') is inside a wall')
+            return
+
+        path_field = None
+        if self.goal_mode == 'path':
+            path_field = PathField(self.obstacle_map, goal_x, goal_y, self.wall_margin)
+            # Can at least one robot reach the goal?
+            reachable = 0
+            for robot in self.robots:
+                if robot.has_odom and path_field.distance_and_direction(robot.x, robot.y) is not None:
+                    reachable = reachable + 1
+            if reachable == 0:
+                self.get_logger().warn('Goal ignored: no robot can reach it (walls all around?)')
+                return
+
+        self.goal_x = goal_x
+        self.goal_y = goal_y
+        self.path_field = path_field
+        now = self.get_clock().now().to_msg()
+        self.heat_map_message = build_heat_map_message(
+            self.obstacle_map, goal_x, goal_y, path_field, now)
+        self.get_logger().info('New goal: (' + str(round(goal_x, 2)) + ', ' + str(round(goal_y, 2))
+                               + '), goal_mode=' + self.goal_mode)
+
+    def publish_visuals(self):
+        """Pictures for RViz, twice a second: heat map, planned route, goal markers."""
+        if self.goal_x is None:
+            return
+        now = self.get_clock().now().to_msg()
+
+        self.heat_map_message.header.stamp = now
+        self.heat_map_publisher.publish(self.heat_map_message)
+
+        sum_x = 0.0
+        sum_y = 0.0
+        for robot in self.robots:
+            sum_x = sum_x + robot.x
+            sum_y = sum_y + robot.y
+        centroid_x = sum_x / self.num_robots
+        centroid_y = sum_y / self.num_robots
+        self.route_publisher.publish(build_route_message(
+            self.path_field, centroid_x, centroid_y, self.goal_x, self.goal_y, now))
+
+        self.marker_publisher.publish(build_goal_markers(
+            self.goal_x, self.goal_y, self.slow_radius, self.stop_radius, now))
 
     # The main loop
     def control_step(self):
@@ -216,25 +310,30 @@ class FlockingNode(Node):
         # 3: obstacle avoidance
         obstacle_x, obstacle_y = self.compute_obstacle_acceleration(robot)
 
+        # 3b: navigation to the goal (zero if no goal was given)
+        goal_acceleration_x, goal_acceleration_y, min_speed_scale = self.compute_goal(robot)
+
         # 4: combine everything into one acceleration
         if self.combine_mode == 'priority':
             total_x, total_y = self.combine_with_priority(
                 [[obstacle_x, obstacle_y],
                  [separation_x, separation_y],
+                 [goal_acceleration_x, goal_acceleration_y],
                  [alignment_x, alignment_y],
                  [cohesion_x, cohesion_y]])
         else:
             # Weighted sum (the weights are already inside each rule)
-            total_x = separation_x + alignment_x + cohesion_x + obstacle_x
-            total_y = separation_y + alignment_y + cohesion_y + obstacle_y
+            total_x = separation_x + alignment_x + cohesion_x + obstacle_x + goal_acceleration_x
+            total_y = separation_y + alignment_y + cohesion_y + obstacle_y + goal_acceleration_y
             # A real robot cannot accelerate faster than its motors allow
             total_x, total_y = limit_vector(total_x, total_y, self.max_acceleration)
 
         # 5: change the velocity a little bit:  v_new = v_old + a * dt
         new_vx = robot.command_vx + total_x * self.dt
         new_vy = robot.command_vy + total_y * self.dt
-        new_vx, new_vy = self.limit_speed(new_vx, new_vy, robot)
-
+        new_vx, new_vy = self.limit_speed(new_vx, new_vy, robot, min_speed_scale)
+        # min_speed_scale is 0 near the goal, so the robots may slow down and stop. 
+        # Far from the goal it is 1, so the robots keep moving at least at min_speed.
         result = {
             'neighbours': len(neighbours),
             'separation_x': separation_x, 'separation_y': separation_y,
@@ -245,6 +344,35 @@ class FlockingNode(Node):
             'new_vx': new_vx, 'new_vy': new_vy,
         }
         return result
+
+    def compute_goal(self, robot):
+        """Navigation to the goal. Returns the acceleration and a factor for
+        min_speed. The factor is 0 inside slow_radius, so the robot may stop."""
+        # Handles the case when there is no goal set.
+        if self.goal_x is None:
+            return 0.0, 0.0, 1.0
+
+        distance, direction_x, direction_y = self.distance_and_direction_to_goal(robot)
+        acceleration_x, acceleration_y = goal_rule(
+            robot, distance, direction_x, direction_y,
+            self.weight_goal, self.max_speed, self.slow_radius, self.stop_radius)
+
+        # Far from the goal the robots keep moving (min_speed). Close to the
+        # goal they must be allowed to stop, otherwise they circle around it.
+        min_speed_scale = 1.0
+        if distance < self.slow_radius:
+            min_speed_scale = 0.0
+        return acceleration_x, acceleration_y, min_speed_scale
+
+    def distance_and_direction_to_goal(self, robot):
+        """Distance left and unit vector towards the goal: around the walls in
+        'path' mode, along the straight line in 'straight' mode."""
+        if self.path_field is not None:
+            answer = self.path_field.distance_and_direction(robot.x, robot.y)
+            if answer is not None:
+                return answer
+            # The robot is in a cell without a number: use the straight line
+        return straight_to_goal(robot, self.goal_x, self.goal_y)
 
     def compute_obstacle_acceleration(self, robot):
         if self.obstacle_map is None:
@@ -297,22 +425,24 @@ class FlockingNode(Node):
 
         return total_x, total_y
 
-    def limit_speed(self, vx, vy, robot):
-        """Keep the speed between min_speed and max_speed."""
+    def limit_speed(self, vx, vy, robot, min_speed_scale):
+        """Keep the speed between min_speed and max_speed. Near the goal
+        min_speed_scale is smaller than 1, so the robots may slow down and stop."""
         speed = vector_length(vx, vy)
+        minimum_speed = self.min_speed * min_speed_scale
 
         if speed > self.max_speed:
             vx = vx / speed * self.max_speed
             vy = vy / speed * self.max_speed
-        elif speed < self.min_speed:
+        elif speed < minimum_speed:
             if speed > 0.000001:
-                # Same direction, but at least min_speed
-                vx = vx / speed * self.min_speed
-                vy = vy / speed * self.min_speed
+                # Same direction, but at least the minimum speed
+                vx = vx / speed * minimum_speed
+                vy = vy / speed * minimum_speed
             else:
                 # Velocity is exactly zero: keep going along the last heading
-                vx = math.cos(robot.heading) * self.min_speed
-                vy = math.sin(robot.heading) * self.min_speed
+                vx = math.cos(robot.heading) * minimum_speed
+                vy = math.sin(robot.heading) * minimum_speed
 
         return vx, vy
 
@@ -384,12 +514,19 @@ def main():
         pass
     except ExternalShutdownException:
         pass
+    except Exception:
+        # A publish can fail while ROS shuts down after Ctrl+C. That is fine.
+        if rclpy.ok():
+            raise
     # Stop the robots before quitting (if ROS is still running)
-    if rclpy.ok():
-        node.stop_all_robots()
-    node.destroy_node()
-    if rclpy.ok():
-        rclpy.shutdown()
+    try:
+        if rclpy.ok():
+            node.stop_all_robots()
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+    except KeyboardInterrupt:
+        pass   # a second Ctrl+C while shutting down
 
 
 if __name__ == '__main__':
