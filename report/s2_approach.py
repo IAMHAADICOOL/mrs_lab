@@ -59,20 +59,30 @@ def build(c):
         'wall, and everything outside the map counts as a wall. We implemented both methods from the lecture, and `steer` is the '
         'default.')
     c.p('**Steer to avoid.** The robot looks ahead along its heading through a tube of half-width *clearance* = 0.15 m and length '
-        '*L* = 1.2 m ({fig:steer}). The tube is pointed at the robot and widens to full width, so a wall right beside the robot does '
+        '*L* = 1.2 m ({fig:steer}a). The tube is pointed at the robot and widens to full width, so a wall right beside the robot does '
         'not block every direction. If the tube is free, nothing happens. If it hits a wall at distance *d*_{ahead}, the robot tries '
         'directions turned by 20°, 40°, ... to the left and to the right, and takes the first one whose tube is free. It accelerates '
         'from its current heading towards that direction. The push is weak for a far wall and strong for a near one, because it '
-        'grows with the square of how close the wall is ({fig:strength}, right). A short-range touch sensor (*d*_{touch} = 0.3 m) is '
-        'added: it pushes straight away from the nearest wall point and covers the sides of the robot, where the tube does not '
-        'look. *e*_{free} and *e*_{head} are the unit vectors of the free direction and of the current heading.',
+        'grows with the square of how close the wall is ({fig:strength}, right). *e*_{free} and *e*_{head} in {eq:steer} are the unit '
+        'vectors of the free direction and of the current heading.',
         keep_next=True)
     c.equation('steer', r'\mathbf{a}^{\mathrm{steer}}_i=c_o\left(1-\frac{d_{\mathrm{ahead}}}{L}\right)^{2}'
                         r'\frac{\mathbf{e}_{\mathrm{free}}-\mathbf{e}_{\mathrm{head}}}{|\mathbf{e}_{\mathrm{free}}-\mathbf{e}_{\mathrm{head}}|},\qquad '
                         r'\mathbf{a}^{\mathrm{touch}}_i=c_o\left(1-\frac{d}{d_{\mathrm{touch}}}\right)\frac{\mathbf{x}_i-\mathbf{x}_{\mathrm{wall}}}{d}')
-    c.figure('steer', PLOTS + 'section2/steer_to_avoid.png',
-             'The look-ahead tube, computed with our `steer_to_avoid` function for a robot facing a wall. The tubes at 0°, +20° '
-             'and -20° hit the wall (red), the tube at +40° is free (green), so the robot accelerates to the left.', width_cm=8.6)
+    c.figure('steer', PLOTS + 'section2/steer_and_touch.png',
+             'Steer to avoid and the touch sensor, computed with our `steer_to_avoid` and `touch_sensor` functions for a robot heading along '
+             'the x axis. (a) A wall in front: the tubes at 0° and ±20° hit it (red), the tube at +40° is free (green), so the robot '
+             'accelerates to the left. (b) A wall at the side: the tube is free, so the steering acceleration is zero, but the wall is inside '
+             'the touch distance and the sensor pushes the robot away from it.', width_cm=17.0)
+    c.p('**Touch sensor.** The tube only looks forward and is narrow, so it cannot see some walls ({fig:steer}b). One is a wall at the side '
+        'of the robot: in the figure it is 0.22 m away, but the tube is only 0.15 m wide on each side, so the tube is free and the '
+        'steering acceleration is zero. Others are a wall behind the robot, and a wall that the other rules have pushed the robot towards, '
+        'for example separation from a neighbour. The touch sensor covers these cases. It takes the nearest wall point within '
+        '*d*_{touch} = 0.3 m, in any direction, and pushes the robot straight away from it, with a strength that falls from *c*_{o} at '
+        'the wall to zero at 0.3 m ({eq:steer}, right part). The two parts do different jobs. The tube looks 1.2 m ahead and can turn the '
+        'robot, but only forwards. The sensor works all around the robot, but it can only push away, so on its own it would only brake a '
+        'robot that heads straight at a wall, which is the weak point of the force field below. In our parameter tests ({tab:tuning}), '
+        'a longer touch distance alone kept the robots further from the walls.')
     c.p('**Force field.** Only the nearest wall point acts. It pushes the robot away with a strength that is zero at the wall, '
         'peaks at the distance *w* (the field width) and fades out, and the code only looks up to 3*w*. The curve is the bump-shaped '
         'one from the lecture ({fig:strength}, left). Its known weak points are that it also acts on walls the robot has already '

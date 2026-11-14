@@ -216,6 +216,115 @@ def steer_figure():
     return tried, (ax_acc, ay_acc)
 
 
+# ---------------------------------------------------------------- section 2: steer tube and touch sensor
+def steer_touch_figure():
+    """Two panels with the real functions: (a) the look-ahead tube, (b) a wall at the side that the tube cannot see."""
+    res, ox, oy, size = 0.05, -0.8, -1.2, 2.4
+    n = int(size / res)
+    look, clear, touch, wo = 1.2, 0.15, 0.3, 1.0
+    LAB = dict(fontsize=9.5, zorder=9)
+    BOX = dict(fc='white', ec='none', alpha=0.85, pad=1.5)
+
+    def build(rects):
+        occ = np.zeros((n, n), int)
+        for r in range(n):
+            for c in range(n):
+                x, y = ox + (c + 0.5) * res, oy + (r + 0.5) * res
+                if any(x0 <= x <= x1 and y0 <= y <= y1 for x0, x1, y0, y1 in rects):
+                    occ[r, c] = 100
+        msg = SimpleNamespace(info=SimpleNamespace(resolution=res, width=n, height=n,
+                                                   origin=SimpleNamespace(position=SimpleNamespace(x=ox, y=oy))),
+                              data=[int(v) for v in occ.flatten()])
+        return oa.ObstacleMap(msg)
+
+    def tube(ax, ang, length, color, filled, lw=1.2, ls='-'):
+        d = np.linspace(0, length, 60)
+        half = np.minimum(d, clear)
+        ux, uy = math.cos(ang), math.sin(ang)
+        sx, sy = -uy, ux
+        left = np.c_[d * ux + half * sx, d * uy + half * sy]
+        right = np.c_[d * ux - half * sx, d * uy - half * sy]
+        ax.add_patch(Polygon(np.r_[left, right[::-1]], closed=True, fc=color if filled else 'none', ec=color,
+                             alpha=0.22 if filled else 0.9, lw=lw, ls=ls))
+
+    def frame(ax, rects, xlim, ylim, heading_y=0.045, heading_va='bottom'):
+        for x0, x1, y0, y1 in rects:
+            ax.add_patch(plt.Rectangle((x0, y0), x1 - x0, y1 - y0, fc=WALL, ec=WALL, zorder=2))
+        ax.set_xlim(*xlim)
+        ax.set_ylim(*ylim)
+        ax.set_aspect('equal')
+        ax.set_xlabel('x [m]')
+        ax.set_ylabel('y [m]')
+        ax.add_patch(Circle((0, 0), 0.0375, fc=BLUE, ec=BLUE_DARK, zorder=6))
+        ax.annotate('', xy=(0.22, 0), xytext=(0.0375, 0), arrowprops=dict(arrowstyle='-|>', color=INK, lw=1.6), zorder=7)
+        ax.text(0.10, heading_y, 'heading', color=INK, ha='left', va=heading_va, bbox=BOX, **LAB)
+
+    def dim(ax, p, q, text, color=MUTED, off=(0, 0), ha='center'):
+        ax.annotate('', xy=q, xytext=p, arrowprops=dict(arrowstyle='<->', color=color, lw=1.1), zorder=8)
+        if text:
+            ax.text((p[0] + q[0]) / 2 + off[0], (p[1] + q[1]) / 2 + off[1], text, color=color, ha=ha, va='center', bbox=BOX, **LAB)
+
+    robot = SimpleNamespace(x=0.0, y=0.0, heading=0.0)
+    fig, (a, b) = plt.subplots(1, 2, figsize=(10.4, 5.3))
+
+    # ---- (a) the tube: wall in front
+    wall_a = [(0.70, 0.80, -0.55, 0.25)]
+    m = build(wall_a)
+    sa = oa.steer_to_avoid(m, robot, look, clear, wo)
+    ta = oa.touch_sensor(m, robot, touch, wo)
+    frame(a, wall_a, (-0.45, 1.65), (-1.08, 1.1))
+    d_ahead = m.free_distance(0, 0, 0.0, look, clear)
+    tube(a, 0.0, look, MUTED, False, lw=1.0, ls=':')                  # the whole tube, as long as look_ahead
+    tube(a, 0.0, d_ahead, RED, True)                                  # the part up to the wall
+    for ang in (math.radians(20), -math.radians(20)):
+        tube(a, ang, m.free_distance(0, 0, ang, look, clear), RED, False, lw=0.8, ls='--')
+    tube(a, math.radians(40), look, GREEN, True)
+    a.plot([d_ahead], [0], marker='x', color=RED, ms=9, mew=2.2, zorder=8)
+    a.add_patch(Circle((0, 0), touch, fill=False, ls='--', ec=TEAL, lw=1.1))
+    L2 = math.hypot(*sa)
+    a.annotate('', xy=(0.55 * sa[0] / L2, 0.55 * sa[1] / L2), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=BLUE_DARK, lw=2.4), zorder=8)
+    a.text(-0.42, 0.80, 'a_steer\n%.2f m/s²' % L2, color=BLUE_DARK, fontsize=10.5, fontweight='bold', zorder=9)
+    dim(a, (0, -0.68), (look, -0.68), 'look_ahead  L = 1.2 m  (length of every tube)', off=(0.0, -0.09))
+    dim(a, (0, 0.50), (d_ahead, 0.50), 'd_ahead = %.1f m' % d_ahead, color=RED, off=(-0.05, 0.09))
+    a.plot([d_ahead, d_ahead], [0.03, 0.50], color=RED, lw=0.8, ls=':', zorder=3)
+    dim(a, (0.50, -0.15), (0.50, 0.15), '')
+    a.text(0.50, -0.20, 'clearance\n0.15 m', color=INK, ha='center', va='top', bbox=BOX, **LAB)
+    a.text(1.64, 0.97, '+40°: first tube that is free,\nthe robot steers towards it', color=GREEN, ha='right', va='top', **LAB)
+    a.text(1.64, 0.40, '0°, ±20°: the tube\nhits the wall (x)', color=RED, ha='right', va='bottom', **LAB)
+    a.text(-0.42, -0.90, 'dashed circle: touch_distance 0.3 m, no wall inside, a_touch = 0', color=TEAL, ha='left', va='top', fontsize=9, zorder=9)
+    a.set_title('(a) Tube: a wall in front', loc='left', fontsize=11.5)
+
+    # ---- (b) a wall at the side
+    wall_b = [(-0.75, 1.55, 0.22, 0.32)]
+    m2 = build(wall_b)
+    sb = oa.steer_to_avoid(m2, robot, look, clear, wo)
+    found, wx, wy, dist = m2.nearest_wall_point(0.0, 0.0, touch)
+    tb = oa.touch_sensor(m2, robot, touch, wo)
+    frame(b, wall_b, (-0.45, 1.65), (-1.08, 1.1), heading_y=-0.04, heading_va='top')
+    tube(b, 0.0, look, GREEN, True)
+    b.add_patch(Circle((0, 0), touch, fill=False, ls='--', ec=TEAL, lw=1.3))
+    b.plot([wx], [wy], marker='o', color=RED, ms=7, zorder=8)
+    b.plot([0, wx], [0, wy], color=RED, lw=1.2, zorder=7)
+    b.text(wx + 0.05, wy / 2 + 0.03, 'd = %.2f m' % dist, color=RED, ha='left', va='center', bbox=BOX, **LAB)
+    tl = math.hypot(*tb)
+    b.annotate('', xy=(tb[0] / tl * 0.52, tb[1] / tl * 0.52), xytext=(0, 0), arrowprops=dict(arrowstyle='-|>', color=AMBER, lw=2.6), zorder=8)
+    b.text(0.10, -0.40, 'a_touch\n%.2f m/s²' % tl, color=AMBER, fontsize=10.5, fontweight='bold', ha='left', zorder=9)
+    dim(b, (0.62, -0.15), (0.62, 0.15), '')
+    b.text(0.66, -0.19, 'tube half-width 0.15 m', color=INK, ha='left', va='top', **LAB)
+    b.text(1.64, 0.97, 'the tube is free: the wall is outside it\n(0.22 m > 0.15 m), so a_steer = %.2f' % math.hypot(*sb),
+           color=GREEN, ha='right', va='top', **LAB)
+    b.text(-0.42, -0.74, 'dashed circle: touch_distance 0.3 m\nthe nearest wall point (red dot) is inside it:\n'
+           'a_touch = c_o (1 - d / d_touch), pointing away', color=AMBER, ha='left', va='top', fontsize=9, zorder=9)
+    b.set_title('(b) Touch sensor: a wall at the side', loc='left', fontsize=11.5)
+    for ax in (a, b):
+        for s in ('top', 'right'):
+            ax.spines[s].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT + 'section2/steer_and_touch.png')
+    plt.close(fig)
+    return sa, ta, sb, tb, dist
+
+
 # ---------------------------------------------------------------- section 2: strength curves
 def strength_figure():
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(10.5, 3.6))
@@ -330,6 +439,7 @@ if __name__ == '__main__':
     tried, acc = steer_figure()
     print('steer: tried directions (deg, free distance):', [(round(math.degrees(a)), round(f, 2)) for a, f in tried],
           'acceleration', [round(v, 3) for v in acc])
+    print('steer+touch:', [tuple(round(v, 3) for v in x) if isinstance(x, tuple) else round(x, 3) for x in steer_touch_figure()])
     strength_figure()
     arrival_figure()
     fields_figure()

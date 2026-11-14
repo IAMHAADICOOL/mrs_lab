@@ -75,6 +75,8 @@ def build(c):
     rows = [
         ['Look-ahead 0.8 to 1.2 m and touch distance 0.2 to 0.3 m, together (steer)',
          'Closest wall 0.13 to 0.18 m (was 0.08 to 0.12 m), one group 100% in all 6 runs (2 seeds, 3 maps), times equal or better', 'Adopted'],
+        ['Touch distance 0.2 to 0.3 m, alone (steer)', 'Closest wall 0.13 to 0.18 m on all three maps (was 0.08 to 0.12 m), times about equal',
+         'Part of the adopted pair'],
         ['Clearance 0.15 to 0.20 m', 'One wall contact on the test map', 'Rejected'],
         ['Obstacle weight 1 to 2', 'Steer: no clear gain. Field: wall distance +8 cm, but 3 to 4 s slower', 'Kept 1.0'],
         ['Neighbour radius 1 to 2 m (steer, test and simple map)', 'Test: one wall contact. Simple: swarm split for part of the run, closest wall 0.05 m',
