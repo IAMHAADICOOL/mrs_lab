@@ -1,0 +1,19 @@
+[0.485s] Invoking command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/src/sphero_simulation/sphero_stage': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/sphero_stage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/sphero_stage build --build-base /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/build install --record /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/install.log --install-scripts $base/lib/sphero_stage --single-version-externally-managed install_data
+[0.647s] running egg_info
+[0.659s] writing ../../../build/sphero_stage/sphero_stage.egg-info/PKG-INFO
+[0.660s] writing dependency_links to ../../../build/sphero_stage/sphero_stage.egg-info/dependency_links.txt
+[0.660s] writing requirements to ../../../build/sphero_stage/sphero_stage.egg-info/requires.txt
+[0.660s] writing top-level names to ../../../build/sphero_stage/sphero_stage.egg-info/top_level.txt
+[0.685s] reading manifest file '../../../build/sphero_stage/sphero_stage.egg-info/SOURCES.txt'
+[0.685s] writing manifest file '../../../build/sphero_stage/sphero_stage.egg-info/SOURCES.txt'
+[0.685s] running build
+[0.685s] running build_py
+[0.685s] running install
+[0.689s] running install_lib
+[0.701s] running install_data
+[0.701s] running install_egg_info
+[0.714s] removing '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/sphero_stage/lib/python3.12/site-packages/sphero_stage-2.0.0-py3.12.egg-info' (and everything under it)
+[0.715s] Copying ../../../build/sphero_stage/sphero_stage.egg-info to /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/sphero_stage/lib/python3.12/site-packages/sphero_stage-2.0.0-py3.12.egg-info
+[0.715s] running install_scripts
+[0.794s] writing list of installed files to '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/install.log'
+[0.808s] Invoked command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/src/sphero_simulation/sphero_stage' returned '0': DEBUGINFOD_URLS=https://debuginfod.ubuntu.com PYTHONPATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/prefix_override:/usr/lib/python3/dist-packages/colcon_core/task/python/colcon_distutils_commands:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/sphero_stage/lib/python3.12/site-packages:${PYTHONPATH} /usr/bin/python3 -W ignore:setup.py install is deprecated -W ignore:easy_install command is deprecated setup.py egg_info --egg-base ../../../build/sphero_stage build --build-base /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/build install --record /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/install.log --install-scripts $base/lib/sphero_stage --single-version-externally-managed install_data

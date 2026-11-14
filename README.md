@@ -103,6 +103,7 @@ The plot folder is created if it does not exist. Plots already in that folder ar
 | Map, number of robots, start positions | `src/sphero_simulation/sphero_stage/launch/launch_params.yaml` |
 | Flocking strengths, speeds, obstacle avoidance | `src/reynolds_flocking/config/flocking_params.yaml` |
 | Where bags and plots are saved (`log_folder`) | `src/reynolds_flocking/config/flocking_params.yaml` |
+| Goal position (`goal_x`, `goal_y`), `slowdown_radius`, `weight_goal` | `src/reynolds_flocking/config/flocking_params.yaml` |
 
 You do not need to build again after editing these files. Just stop and start the launch commands again.
 

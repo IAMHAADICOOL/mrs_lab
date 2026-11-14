@@ -11,30 +11,30 @@ reynolds_flocking:
     fov_degrees: 360.0              # field of view, 360 = sees all around, 270 = blind spot behind
 
     # Reynolds rule weights (c_s, c_a, c_c in the lecture formula)
-    weight_separation: 0.09         # c_s, push away from neighbours
-    weight_alignment: 0.9          # c_a, match neighbours' velocity
+    weight_separation: 0.1         # c_s, push away from neighbours
+    weight_alignment: 0.5          # c_a, match neighbours' velocity
     weight_cohesion: 0.8            # c_c, move to neighbours' centre
     separation_distance_power: 3.0  # 2.0 = lecture formula (push ~ 1/d), 3.0 = push ~ 1/d^2 (stiffer, chosen)
 
     # Robot limits (what a real robot could do)
     max_speed: 0.3                  
     min_speed: 0.15                # robots never stop (like birds)
-    max_acceleration: 1.5         
+    max_acceleration: 1.0         
     initial_speed: 0.0             # size of the random start velocity
     random_seed: 42                 # same seed = same run every time
 
     # Obstacle (wall) avoidance
     obstacle_mode: 'steer'          # 'steer' (steer to avoid), 'field' (force field) or 'none'
-    weight_obstacle: 0.8            # strength of the obstacle acceleration (m/s^2)
-    look_ahead: 0.5                # steer: how far ahead the robot looks (m)
-    clearance: 0.15                 # steer: half width of the tube in front of the robot (m)
+    weight_obstacle: 1.2           # strength of the obstacle acceleration (m/s^2)
+    look_ahead: 0.5               # steer: how far ahead the robot looks (m)
+    clearance: 0.25                 # steer: half width of the tube in front of the robot (m)
     touch_distance: 0.2             # steer: touch sensor range (m)
     field_width: 0.25               # field: distance where the push is strongest (m)
 
-    goal_x: 0.0
-    goal_y: 4.0
+    goal_x: 4.0
+    goal_y: -4.0
     slowdown_radius: 0.8
-    weight_goal: 0.5
+    weight_goal: 0.3
 
 
 

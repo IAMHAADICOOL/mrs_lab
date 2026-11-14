@@ -192,7 +192,7 @@ class Navigation:
     
             return True
     
-    def goal_attraction(self, robot, slowdown_radius, weight_goal):
+    def goal_attraction(self, robot, slowdown_radius, weight_goal, max_speed):
         #get the position of the robor
         x_robot = float(robot.x)
         y_robot = float(robot.y)
@@ -276,9 +276,11 @@ class Navigation:
 
             dir_vx = (target_dx / target_norm) * desired_speed
             dir_vy = (target_dy / target_norm) * desired_speed
+        current_dir_vx = robot.command_vx / max_speed
+        current_dir_vy = robot.command_vy / max_speed
 
-        accelx = weight_goal * (dir_vx)
-        accely = weight_goal * (dir_vy)
+        accelx = weight_goal * (dir_vx - current_dir_vx)
+        accely = weight_goal * (dir_vy - current_dir_vy)
 
         return float(accelx), float(accely)
 

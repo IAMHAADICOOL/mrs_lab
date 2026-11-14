@@ -281,7 +281,7 @@ class FlockingNode(Node):
 
         if self.navigation_map is not None:
             goal_x, goal_y = self.navigation_map.goal_attraction(
-                robot, self.slowdown_radius, self.weight_goal)
+                robot, self.slowdown_radius, self.weight_goal, self.max_speed)
         else:
             goal_x, goal_y = 0.0, 0.0
 
