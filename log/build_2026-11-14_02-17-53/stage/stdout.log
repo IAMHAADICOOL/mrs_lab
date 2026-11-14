@@ -1,0 +1,171 @@
+-- Stage version 4.3.0
+-- Operating system is Linux
+-- Installing Libraries to /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib
+-- Installing Plugins to /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3
+-- Build type RELEASE
+-- Checking for libtool
+-- Checking for required libraries...
+-- Checking for optional libraries...
+-- Installation path CMAKE_INSTALL_PREFIX=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage
+-- Configuring libstage
+-- Checking for one of the modules 'playercore>=2.1.0'
+--   * Player not detected. If Player is installed but not detected, check your PKG_CONFIG_PATH.
+-- Configuring done (0.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage
+[  1%] [32mBuilding CXX object libstage/CMakeFiles/stage.dir/block.cc.o[0m
+[  3%] [32mBuilding CXX object libstage/CMakeFiles/stage.dir/blockgroup.cc.o[0m
+[  5%] [32mBuilding CXX object libstage/CMakeFiles/stage.dir/camera.cc.o[0m
+[  6%] [32mBuilding CXX object libstage/CMakeFiles/stage.dir/color.cc.o[0m
+[  8%] [32mBuilding CXX object libstage/CMakeFiles/stage.dir/canvas.cc.o[0m
+[ 10%] [32mBuilding CXX object libstage/CMakeFiles/stage.dir/ancestor.cc.o[0m
+[ 11%] [32m[1mLinking CXX shared library libstage.so[0m
+[ 57%] Built target stage
+[ 59%] [32m[1mLinking CXX shared module fasr.so[0m
+[ 61%] [32m[1mLinking CXX shared module rasterize.so[0m
+[ 62%] [32m[1mLinking CXX shared module expand_swarm.so[0m
+[ 64%] [32m[1mLinking CXX shared module dynamic.so[0m
+[ 66%] [32m[1mLinking CXX shared module source.so[0m
+[ 67%] [32m[1mLinking CXX shared module pioneer_flocking.so[0m
+[ 71%] [32m[1mLinking CXX shared module sink.so[0m
+[ 69%] [32m[1mLinking CXX shared module fasr2.so[0m
+[ 72%] [32m[1mLinking CXX executable stage[0m
+[ 74%] [32m[1mLinking CXX shared module lasernoise.so[0m
+[ 76%] [32m[1mLinking CXX shared module wander.so[0m
+[ 77%] [32m[1mLinking CXX shared module expand_pioneer.so[0m
+[ 79%] Built target source
+[ 81%] Built target rasterize
+[ 83%] Built target pioneer_flocking
+[ 84%] Built target fasr
+[ 86%] Built target expand_swarm
+[ 89%] Built target dynamic
+[ 89%] Built target wander
+[ 91%] Built target expand_pioneer
+[ 93%] Built target lasernoise
+[ 94%] Built target sink
+[ 98%] Built target fasr2
+[100%] Built target stagebinary
+-- Install configuration: "RELEASE"
+-- Up-to-date: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig/stage.pc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/cmake/Stage/stage-config.cmake
+-- Up-to-date: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/cmake/Stage/stage-config-version.cmake
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin/stage
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin/stage" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/libstage.so.4.3.0
+-- Up-to-date: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/libstage.so
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/include/Stage-4.3/stage.hh
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/fasr.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/fasr.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/sink.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/sink.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/source.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/source.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/wander.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/wander.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/pioneer_flocking.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/pioneer_flocking.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/rasterize.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/rasterize.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/lasernoise.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/lasernoise.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/dynamic.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/dynamic.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/fasr2.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/fasr2.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/blue.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/death.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/green.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/logo.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/mains.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/mainspower.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/question_mark.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/red.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/stagelogo.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/stall-old.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/stall.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/assets/rgb.txt
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/rgb.txt
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/amcl-sonar.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/autolab.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/camera.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/everything.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/lsp_test.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/mbicp.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/nd.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/roomba.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/simple.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/test.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/uoa_robotics_lab.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/vfh.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wavefront-remote.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wavefront.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi.cfg
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/SFU.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/autolab.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/camera.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/circuit.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/everything.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/fasr.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/fasr2.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/fasr_plan.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/large.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/lsp_test.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/mbicp.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/pioneer_flocking.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/pioneer_follow.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/pioneer_walle.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/roomba.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/sensor_noise_demo.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/sensor_noise_module_demo.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/simple.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/uoa_robotics_lab.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/beacons.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/chatterbox.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/hokuyo.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/irobot.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/map.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/objects.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/pantilt.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/pioneer.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/sick.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/ubot.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/uoa_robotics_lab_models.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/walle.inc
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/cfggen.sh
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/test.sh
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/worldgen.sh
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/expand_swarm.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/expand_swarm.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/expand_pioneer.so
+-- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/Stage-4.3/expand_pioneer.so" to ""
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/889_05.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/SFU_1200x615.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/SRI-AIC-kwing.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/autolab.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/cave.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/cave_compact.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/cave_filled.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/frieburg.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/ghost.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/hospital.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/hospital_section.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/human_outline.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/mbicp.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/rink.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/sal2.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/simple_rooms.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/space_invader.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/submarine.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/submarine_small.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/table.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/bitmaps/uoa_robotics_lab.png
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/commando.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/hosp_wifi.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/hosp_wifi_5.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/wifi.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/wifi_itu.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/wifi_logdistance.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/wifi_ray.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/wifi_simple.world
+-- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share/stage/worlds/wifi/map.inc

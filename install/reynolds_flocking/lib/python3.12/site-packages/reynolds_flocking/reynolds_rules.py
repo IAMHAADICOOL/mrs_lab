@@ -97,8 +97,8 @@ def is_neighbour(my_robot, other_robot, neighbour_radius, fov_degrees, obstacle_
 
         # if the other robot is within the fov, it can either be on right or on left, 
         # so we take the absolute value of the angle difference and compare it to half the fov
-        if abs(angle_difference) <= half_fov:
-            return True
+        if abs(angle_difference) > half_fov:
+            return False
         
     if obstacle_map is not None:
         if not obstacle_map.has_line_of_sight(my_robot.x, my_robot.y, other_robot.x, other_robot.y):

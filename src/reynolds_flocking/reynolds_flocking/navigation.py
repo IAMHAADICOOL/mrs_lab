@@ -50,15 +50,33 @@ class Navigation:
         if self.walls[goal_row, goal_col]:
             return
 
+        # Create a a map initialized to all False to mark
+        # cells that are within a 2-cell radius of any wall.
+        near_wall = np.zeros((self.height, self.width), dtype=bool)
+        # 5x5 neighborhood around each cell
+        # row offsets (dr) from -2 to +2, and column offsets (dc) from -2 to +2.
+        for drow in range(-2, 3):
+            for dcol in range(-2, 3):
+                # Skip (0, 0) because that is the wall cell itself, not a neighbor
+                if drow == 0 and dcol == 0:
+                    continue
+
+                # Shift the entire 'self.walls' 2D matrix by drow and dcol
+                shifted = np.roll(np.roll(self.walls, drow, axis=0), dcol, axis=1)
+
+                # Combine the shifted wall map into 'near_wall' using an OR.
+                # If a cell was True in any of the shifted directions, it becomes True
+                # in 'near_wall', meaning it is 1 or 2 cells away from an obstacle.
+                near_wall = near_wall | shifted
         
         self.dist_grid[goal_row, goal_col] = 0.0
 
         queue = [(goal_row, goal_col)]
         #definition of x, y, and the distance from the center of the evaluating cell to the
         #center of all surrounding cells
-        neighbors = [(-1, 0, 1.0), (-1,1, 1.414), (-1, -1, 1.414),
-                     (0,-1, 1.0), (0, 1, 1.0),
-                     (0, 1, 1.0), (1, 1, 1.414), (-1, 1, 1.414)]
+        neighbors = [(-1, 0, 1.0), (1, 0, 1.0), 
+                     (0, -1, 1.0), (0, 1, 1.0),
+                     (-1, -1, 1.414), (-1, 1, 1.414), (1, -1, 1.414), (1, 1, 1.414)]
   
         # Check all the cells around 
         for row, col in queue:
@@ -69,16 +87,18 @@ class Navigation:
                 ncol = col + dcol
                 if 0 <= nrow < self.height and 0 <= ncol < self.width:
                     if not self.walls[nrow, ncol]:
-                        new_dist = current_dist + step_cost * self.resolution
+                        if near_wall[nrow,ncol]:
+                            penalty = 1.4
+                        else:
+                            penalty = 1.0
+                        new_dist = current_dist + step_cost * self.resolution * penalty
                         #if the new distance found is smaller than the distance
                         #already set it changes
 
-                        if self.dist_grid[nrow, ncol] == np.inf:
+                        if new_dist < self.dist_grid[nrow, ncol]:
                             self.dist_grid[nrow, ncol] = new_dist
                             queue.append((nrow, ncol))
-                        elif new_dist < self.dist_grid[nrow, ncol]:
-                            self.dist_grid[nrow, ncol] = new_dist
-
+                            
 
     def save_field_image(self, filename='attraction_field.png'):
         """Guarda una imagen del Wavefront (mapa de calor + flechas de dirección)."""
@@ -172,7 +192,7 @@ class Navigation:
     
             return True
     
-    def goal_attraction(self, robot, slowdown_radius, weight_goal, max_speed):
+    def goal_attraction(self, robot, slowdown_radius, weight_goal):
         #get the position of the robor
         x_robot = float(robot.x)
         y_robot = float(robot.y)
@@ -204,10 +224,10 @@ class Navigation:
 
         else:
             # Create a window of 5X5 on the robot
-            row_min = max(0, row - 10)
-            row_max = min(self.height, row + 11)
-            col_min = max(0, col - 10)
-            col_max = min(self.width, col + 11)
+            row_min = max(0, row - 1)
+            row_max = min(self.height, row + 2)
+            col_min = max(0, col - 1)
+            col_max = min(self.width, col + 2)
 
             window = self.dist_grid[row_min:row_max, col_min:col_max]
 
@@ -222,30 +242,43 @@ class Navigation:
             best_col = int(col_min + best_col_local)
 
             cell_x, cell_y = self.grid_to_world(best_row, best_col)
-            target_dx = cell_x - x_robot
-            target_dy = cell_y - y_robot
-            distance = self.dist_grid[row, col]
+
+            curr_x, curr_y = self.grid_to_world(row, col)
+
+            target_dx = cell_x - curr_x
+            target_dy = cell_y - curr_y
+
+            
+            grid_dist = float(self.dist_grid[row, col])
+            if math.isinf(grid_dist):
+                distance = direct_distance
+            else:
+                distance = grid_dist
+
+            #target_dx = cell_x - x_robot
+            #target_dy = cell_y - y_robot
+            #distance = self.dist_grid[row, col]
 
 
         target_norm = vector_length(target_dx, target_dy)
 
-        if direct_distance <= 0.002 or target_norm <= 0.001:
+        if direct_distance <= 0.03 or target_norm <= 0.001:
             dir_vx = 0.0
             dir_vy = 0.0
         else:
             #if the distance of from the goal of the robot is lower than a define radius
             #the speed of the robot is multiply by a ration of the distans and the radius
             if distance < slowdown_radius:
-                desired_speed = (distance / slowdown_radius) * max_speed
+                desired_speed = (distance / slowdown_radius)
             #if the distance to the goal is higher then the slow dow radius the max speed is send
             else:
-                desired_speed = max_speed
+                desired_speed = 1
 
-            dir_vx = dist_x/distance * desired_speed
-            dir_vy = dist_y/distance * desired_speed
+            dir_vx = (target_dx / target_norm) * desired_speed
+            dir_vy = (target_dy / target_norm) * desired_speed
 
-        accelx = weight_goal * (dir_vx - robot.command_vx)
-        accely = weight_goal * (dir_vy - robot.command_vy)
+        accelx = weight_goal * (dir_vx)
+        accely = weight_goal * (dir_vy)
 
         return float(accelx), float(accely)
 

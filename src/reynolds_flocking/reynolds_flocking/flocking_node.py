@@ -281,7 +281,7 @@ class FlockingNode(Node):
 
         if self.navigation_map is not None:
             goal_x, goal_y = self.navigation_map.goal_attraction(
-                robot, self.slowdown_radius, self.weight_goal, self.max_speed)
+                robot, self.slowdown_radius, self.weight_goal)
         else:
             goal_x, goal_y = 0.0, 0.0
 
@@ -368,37 +368,45 @@ class FlockingNode(Node):
         return total_x, total_y
 
     def limit_speed(self, vx, vy, robot):
-        """Keep the speed between min_speed and max_speed, 
-        allowing robots to slow down and stop inside slowdown_radius."""
+        """Keep the speed between min_speed and max_speed,
+        allowing all 10 robots to settle and stop inside slowdown_radius."""
         speed = vector_length(vx, vy)
-
-        #gets the distance from the robot to the goal
         dist_to_goal = vector_length(self.goal_x - robot.x, self.goal_y - robot.y)
 
-        #if the distance to de goal is lower than the radius
-        if dist_to_goal < self.slowdown_radius:
-            # if the robot is almost at the goal the speed is zero
-            if dist_to_goal < 0.1:
-                effective_min_speed = 0.0
-            #if not the speed changes within a ration
-            else:
-                effective_min_speed = self.min_speed * (dist_to_goal / self.slowdown_radius)
+        # Verify there is no wall between the robot and the goal before stopping
+        can_see_goal = (
+            self.obstacle_map is None or
+            self.obstacle_map.has_line_of_sight(robot.x, robot.y, self.goal_x, self.goal_y)
+        )
+
+        if dist_to_goal < self.slowdown_radius and can_see_goal:
+            # 1. Turn off minimum speed requirement for ALL robots inside the goal zone
+            effective_min_speed = 0.0
+
+            # 2. Apply viscous damping (friction) so Separation + Goal forces
+            #    settle into a static equilibrium without oscillating forever
+            vx = vx * 0.85
+            vy = vy * 0.85
+            speed = vector_length(vx, vy)
+
+            # 3. Deadband: once speed is very small, lock the robot in place
+            if speed < 0.02:
+                return 0.0, 0.0
         else:
             effective_min_speed = self.min_speed
 
         if speed > self.max_speed:
-            vx = vx / speed * self.max_speed
-            vy = vy / speed * self.max_speed
+            vx = (vx / speed) * self.max_speed
+            vy = (vy / speed) * self.max_speed
         elif speed < effective_min_speed:
-            #this garanties that even if the speed is lower than the min_speed the robot can stop
             if speed > 0.000001:
-                vx = vx / speed * effective_min_speed
-                vy = vy / speed * effective_min_speed
+                vx = (vx / speed) * effective_min_speed
+                vy = (vy / speed) * effective_min_speed
             else:
                 vx = math.cos(robot.heading) * effective_min_speed
                 vy = math.sin(robot.heading) * effective_min_speed
 
-        return vx, vy
+        return float(vx), float(vy)
 
     def update_heading(self, robot):
         """The robots are omnidirectional, so the heading is the direction of
