@@ -1,0 +1,8 @@
+source;share/sphero_description/hook/cmake_prefix_path.ps1
+source;share/sphero_description/hook/cmake_prefix_path.dsv
+source;share/sphero_description/hook/cmake_prefix_path.sh
+source;share/sphero_description/local_setup.bash
+source;share/sphero_description/local_setup.dsv
+source;share/sphero_description/local_setup.ps1
+source;share/sphero_description/local_setup.sh
+source;share/sphero_description/local_setup.zsh

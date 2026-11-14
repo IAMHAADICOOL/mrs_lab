@@ -1,0 +1,22 @@
+include "definitions.inc"
+
+# load an environment bitmap
+floorplan
+(
+	name "simple_maze_10x10"
+	bitmap "../maps/simple_maze_10x10/simple_maze_10x10.bmp"
+	size [10 10 1]  # duzina sirina visina
+	pose [ 0 0 0 0 ]
+)
+
+# throw in robots
+robot ( pose [ 0.500 -4.000 0 0.000 ] name "robot_0" color "blue")
+robot ( pose [ 0.405 -3.706 0 0.000 ] name "robot_1" color "blue")
+robot ( pose [ 0.155 -3.524 0 0.000 ] name "robot_2" color "blue")
+robot ( pose [ -0.155 -3.524 0 0.000 ] name "robot_3" color "blue")
+robot ( pose [ -0.405 -3.706 0 0.000 ] name "robot_4" color "blue")
+robot ( pose [ -0.500 -4.000 0 0.000 ] name "robot_5" color "blue")
+robot ( pose [ -0.405 -4.294 0 0.000 ] name "robot_6" color "blue")
+robot ( pose [ -0.155 -4.476 0 0.000 ] name "robot_7" color "blue")
+robot ( pose [ 0.155 -4.476 0 0.000 ] name "robot_8" color "blue")
+robot ( pose [ 0.405 -4.294 0 0.000 ] name "robot_9" color "blue")

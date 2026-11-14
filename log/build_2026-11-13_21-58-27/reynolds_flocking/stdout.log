@@ -1,0 +1,53 @@
+running egg_info
+creating ../../build/reynolds_flocking/reynolds_flocking.egg-info
+writing ../../build/reynolds_flocking/reynolds_flocking.egg-info/PKG-INFO
+writing dependency_links to ../../build/reynolds_flocking/reynolds_flocking.egg-info/dependency_links.txt
+writing entry points to ../../build/reynolds_flocking/reynolds_flocking.egg-info/entry_points.txt
+writing requirements to ../../build/reynolds_flocking/reynolds_flocking.egg-info/requires.txt
+writing top-level names to ../../build/reynolds_flocking/reynolds_flocking.egg-info/top_level.txt
+writing manifest file '../../build/reynolds_flocking/reynolds_flocking.egg-info/SOURCES.txt'
+reading manifest file '../../build/reynolds_flocking/reynolds_flocking.egg-info/SOURCES.txt'
+writing manifest file '../../build/reynolds_flocking/reynolds_flocking.egg-info/SOURCES.txt'
+running build
+running build_py
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+copying reynolds_flocking/obstacle_avoidance.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+copying reynolds_flocking/__init__.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+copying reynolds_flocking/flocking_node.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+copying reynolds_flocking/plot_flocking.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+copying reynolds_flocking/navigation.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+copying reynolds_flocking/reynolds_rules.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking
+running install
+running install_lib
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+copying /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking/obstacle_avoidance.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+copying /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking/__init__.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+copying /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking/flocking_node.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+copying /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking/plot_flocking.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+copying /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking/navigation.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+copying /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/build/lib/reynolds_flocking/reynolds_rules.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking
+byte-compiling /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/obstacle_avoidance.py to obstacle_avoidance.cpython-312.pyc
+byte-compiling /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/__init__.py to __init__.cpython-312.pyc
+byte-compiling /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/flocking_node.py to flocking_node.cpython-312.pyc
+byte-compiling /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/plot_flocking.py to plot_flocking.cpython-312.pyc
+byte-compiling /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/navigation.py to navigation.cpython-312.pyc
+byte-compiling /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/reynolds_rules.py to reynolds_rules.cpython-312.pyc
+running install_data
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/ament_index
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/ament_index/resource_index
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/ament_index/resource_index/packages
+copying resource/reynolds_flocking -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/ament_index/resource_index/packages
+copying package.xml -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/reynolds_flocking
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/reynolds_flocking/config
+copying config/flocking_params.yaml -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/reynolds_flocking/config
+creating /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/reynolds_flocking/launch
+copying launch/flocking.launch.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/reynolds_flocking/launch
+copying launch/record_bag.launch.py -> /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/share/reynolds_flocking/launch
+running install_egg_info
+Copying ../../build/reynolds_flocking/reynolds_flocking.egg-info to /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking-1.0.0-py3.12.egg-info
+running install_scripts
+Installing flocking_node script to /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/reynolds_flocking
+Installing plot_flocking script to /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/reynolds_flocking
+writing list of installed files to '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/reynolds_flocking/install.log'

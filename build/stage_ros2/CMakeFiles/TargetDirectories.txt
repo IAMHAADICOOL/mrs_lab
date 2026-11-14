@@ -1,0 +1,11 @@
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/uninstall.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/stage_ros2_uninstall.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/stage_node.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/stage_ros2.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/test.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/edit_cache.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/rebuild_cache.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/list_install_components.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/install.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/install/local.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/CMakeFiles/install/strip.dir

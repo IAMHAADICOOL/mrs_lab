@@ -1,0 +1,9 @@
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/uninstall.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/sphero_description_uninstall.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/test.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/edit_cache.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/rebuild_cache.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/list_install_components.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/install.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/install/local.dir
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/CMakeFiles/install/strip.dir

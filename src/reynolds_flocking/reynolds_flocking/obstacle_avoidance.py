@@ -134,7 +134,33 @@ class ObstacleMap:
                     best_y = cell_y
 
         return found, best_x, best_y, best_distance
+    def has_line_of_sight(self, robot_x, robot_y, neighbor_x, neighbor_y):
+        '''
+        Checks if the robots neighbor can be seen, since we are wocking with walls in 
+        between its necessary to take them into consideracion it return True if there is
+        not a wall between robots'''
 
+        dx = neighbor_x - robot_x
+        dy = neighbor_y - robot_y
+
+        distance = vector_length(dx, dy)
+
+        if distance < 0.001:
+            return True
+
+        # Check every half cell on the line of sight from each one
+
+        step_size = self.resolution * 0.5
+        steps = int(math.ceil(distance / step_size))
+
+        for i in range(1, steps):
+            t = i / steps
+            check_x = robot_x + t * dx
+            check_y = robot_y + t * dy
+            if self.is_wall(check_x, check_y):
+                return False
+
+        return True
 
 def steer_to_avoid(obstacle_map, robot, look_ahead, clearance, weight_obstacle):
     """Method 1: Steer to avoid (picture with circles A, B, C on the slide).

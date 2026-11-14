@@ -1,0 +1,137 @@
+[0.015s] Invoking command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2': CMAKE_PREFIX_PATH=/home/juan/turtlebot/install/turtlebot_rviz:/home/juan/turtlebot/install/scan_to_cloud2:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_coordinator:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_planning:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_intervention:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_localization:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/perception_module:/home/juan/tutorial/install/my_py_pkg:/home/juan/tutorial/install/excercice_1:/home/juan/ros2_ws/install/py_pubsub:/home/juan/ros2_ws/install/my_package:/opt/ros/jazzy:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib:${LD_LIBRARY_PATH} PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin:${PATH} PKG_CONFIG_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/x86_64-linux-gnu/pkgconfig:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig ROS_PACKAGE_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share /usr/bin/cmake /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/src/stage_ros2 -DCMAKE_INSTALL_PREFIX=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2
+[0.095s] -- The C compiler identification is GNU 13.3.0
+[0.134s] -- The CXX compiler identification is GNU 13.3.0
+[0.150s] -- Detecting C compiler ABI info
+[0.216s] -- Detecting C compiler ABI info - done
+[0.222s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.222s] -- Detecting C compile features
+[0.222s] -- Detecting C compile features - done
+[0.229s] -- Detecting CXX compiler ABI info
+[0.291s] -- Detecting CXX compiler ABI info - done
+[0.297s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.297s] -- Detecting CXX compile features
+[0.297s] -- Detecting CXX compile features - done
+[0.309s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.410s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.493s] -- Found rclcpp: 28.1.22 (/opt/ros/jazzy/share/rclcpp/cmake)
+[0.536s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.545s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.559s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.574s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.631s] -- Found rmw_implementation_cmake: 7.3.4 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.634s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.707s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.720s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.733s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[0.793s] -- Found rclcpp_components: 28.1.22 (/opt/ros/jazzy/share/rclcpp_components/cmake)
+[0.823s] -- Found sensor_msgs: 5.3.8 (/opt/ros/jazzy/share/sensor_msgs/cmake)
+[0.867s] -- Found marker_msgs: 0.0.8 (/opt/ros/jazzy/share/marker_msgs/cmake)
+[0.883s] -- Found ackermann_msgs: 2.0.2 (/opt/ros/jazzy/share/ackermann_msgs/cmake)
+[0.896s] -- Found nav_msgs: 5.3.8 (/opt/ros/jazzy/share/nav_msgs/cmake)
+[0.916s] -- Found tf2_ros: 0.36.23 (/opt/ros/jazzy/share/tf2_ros/cmake)
+[0.987s] -- Found tf2_geometry_msgs: 0.36.23 (/opt/ros/jazzy/share/tf2_geometry_msgs/cmake)
+[1.000s] -- Found eigen3_cmake_module: 0.3.1 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+[1.002s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[1.002s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[1.004s] -- Found std_srvs: 5.3.8 (/opt/ros/jazzy/share/std_srvs/cmake)
+[1.023s] -- Found ament_lint_auto: 0.17.5 (/opt/ros/jazzy/share/ament_lint_auto/cmake)
+[1.093s] -- Added test 'cppcheck' to perform static code analysis on C / C++ code
+[1.094s] -- Configured cppcheck include dirs: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/src/stage_ros2/./include;$<BUILD_INTERFACE:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/src/stage_ros2/include>
+[1.094s] -- Configured cppcheck exclude dirs and/or files: 
+[1.094s] -- Added test 'flake8' to check Python code syntax and style conventions
+[1.094s] -- Configured 'flake8' exclude dirs and/or files: 
+[1.095s] -- Added test 'lint_cmake' to check CMake code style
+[1.096s] -- Added test 'pep257' to check Python code against some of the docstring style conventions in PEP 257
+[1.097s] -- Added test 'uncrustify' to check C / C++ code style
+[1.097s] -- Configured uncrustify additional arguments: 
+[1.098s] -- Added test 'xmllint' to check XML markup files
+[1.100s] -- Added test 'clang_format' to check C / C++ code style
+[1.100s] -- Added test 'pycodestyle' to check Python code against some of the style conventions in PEP 8
+[1.101s] -- Configuring done (1.1s)
+[1.114s] -- Generating done (0.0s)
+[1.117s] -- Build files have been written to: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2
+[1.125s] Invoked command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2' returned '0': CMAKE_PREFIX_PATH=/home/juan/turtlebot/install/turtlebot_rviz:/home/juan/turtlebot/install/scan_to_cloud2:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_coordinator:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_planning:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_intervention:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_localization:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/perception_module:/home/juan/tutorial/install/my_py_pkg:/home/juan/tutorial/install/excercice_1:/home/juan/ros2_ws/install/py_pubsub:/home/juan/ros2_ws/install/my_package:/opt/ros/jazzy:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib:${LD_LIBRARY_PATH} PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin:${PATH} PKG_CONFIG_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/x86_64-linux-gnu/pkgconfig:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig ROS_PACKAGE_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share /usr/bin/cmake /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/src/stage_ros2 -DCMAKE_INSTALL_PREFIX=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2
+[1.125s] Invoking command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2': CMAKE_PREFIX_PATH=/home/juan/turtlebot/install/turtlebot_rviz:/home/juan/turtlebot/install/scan_to_cloud2:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_coordinator:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_planning:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_intervention:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_localization:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/perception_module:/home/juan/tutorial/install/my_py_pkg:/home/juan/tutorial/install/excercice_1:/home/juan/ros2_ws/install/py_pubsub:/home/juan/ros2_ws/install/my_package:/opt/ros/jazzy:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib:${LD_LIBRARY_PATH} PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin:${PATH} PKG_CONFIG_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/x86_64-linux-gnu/pkgconfig:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig ROS_PACKAGE_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share /usr/bin/cmake --build /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2 -- -j32 -l32
+[1.164s] [ 12%] [32mBuilding CXX object CMakeFiles/stage_node.dir/src/stage_node.cpp.o[0m
+[1.164s] [ 37%] [32mBuilding CXX object CMakeFiles/stage_node.dir/src/vehicle.cpp.o[0m
+[1.164s] [ 37%] [32mBuilding CXX object CMakeFiles/stage_node.dir/src/ranger.cpp.o[0m
+[1.164s] [ 62%] [32mBuilding CXX object CMakeFiles/stage_node.dir/src/camera.cpp.o[0m
+[1.164s] [ 62%] [32mBuilding CXX object CMakeFiles/stage_node.dir/src/fiducial_detector.cpp.o[0m
+[9.057s] [ 75%] [32m[1mLinking CXX shared library libstage_node.so[0m
+[9.582s] [ 75%] Built target stage_node
+[9.600s] [ 87%] [32mBuilding CXX object CMakeFiles/stage_ros2.dir/src/main.cpp.o[0m
+[11.395s] [100%] [32m[1mLinking CXX executable stage_ros2[0m
+[11.699s] [100%] Built target stage_ros2
+[11.708s] Invoked command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2' returned '0': CMAKE_PREFIX_PATH=/home/juan/turtlebot/install/turtlebot_rviz:/home/juan/turtlebot/install/scan_to_cloud2:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_coordinator:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_planning:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_intervention:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_localization:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/perception_module:/home/juan/tutorial/install/my_py_pkg:/home/juan/tutorial/install/excercice_1:/home/juan/ros2_ws/install/py_pubsub:/home/juan/ros2_ws/install/my_package:/opt/ros/jazzy:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib:${LD_LIBRARY_PATH} PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin:${PATH} PKG_CONFIG_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/x86_64-linux-gnu/pkgconfig:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig ROS_PACKAGE_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share /usr/bin/cmake --build /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2 -- -j32 -l32
+[11.708s] Invoking command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2': CMAKE_PREFIX_PATH=/home/juan/turtlebot/install/turtlebot_rviz:/home/juan/turtlebot/install/scan_to_cloud2:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_coordinator:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_planning:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_intervention:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_localization:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/perception_module:/home/juan/tutorial/install/my_py_pkg:/home/juan/tutorial/install/excercice_1:/home/juan/ros2_ws/install/py_pubsub:/home/juan/ros2_ws/install/my_package:/opt/ros/jazzy:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib:${LD_LIBRARY_PATH} PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin:${PATH} PKG_CONFIG_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/x86_64-linux-gnu/pkgconfig:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig ROS_PACKAGE_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share /usr/bin/cmake --install /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2
+[11.715s] -- Install configuration: ""
+[11.715s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/environment/library_path.sh
+[11.715s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/environment/library_path.dsv
+[11.715s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch
+[11.715s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch/stage.launch.py
+[11.716s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch/stage_street.launch.py
+[11.716s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch/rviz.launch.py
+[11.716s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch/demo.launch.py
+[11.716s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch/rviz_ns.launch.py
+[11.716s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//launch/f710.launch.py
+[11.717s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world
+[11.717s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps
+[11.717s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/warehouse032.pgm
+[11.718s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/straden.png
+[11.718s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/warehouse008.pgm
+[11.719s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/warehouse200.pgm
+[11.721s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/cave.png
+[11.721s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/hallway.pgm
+[11.722s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/willow-full.pgm
+[11.723s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/oval_circuit.png
+[11.724s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/street.png
+[11.724s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/hallway.png
+[11.724s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/bitmaps/line.png
+[11.725s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/lines.world
+[11.725s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/cave_three_robots.world
+[11.725s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/cave_fiducial.world
+[11.725s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/straden.world
+[11.725s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/hallway.world
+[11.725s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/cave_seven_robots.world
+[11.726s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/cave_multi.world
+[11.726s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/include
+[11.726s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/include/pioneer2dx.inc
+[11.726s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/include/chimera.inc
+[11.726s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/include/robots.inc
+[11.726s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/cave.world
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/willow-four-erratics-multisensor.world
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/oval_circuit.world
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//world/street.world
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/teleop_twist_joy
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/teleop_twist_joy/f710.config.yaml
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/robot_ns.rviz
+[11.727s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/robot0.rviz
+[11.728s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/cave.rviz
+[11.728s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/lines.rviz
+[11.728s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/oval_circuit.rviz
+[11.728s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/cave_three_robots.rviz
+[11.728s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/cave_seven_robots.rviz
+[11.728s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/cave_fiducial.rviz
+[11.729s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2//config/rviz/robot_ns_depth.rviz
+[11.729s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/lib/libstage_node.so
+[11.738s] -- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/lib/libstage_node.so" to ""
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/lib/stage_ros2/stage_ros2
+[11.738s] -- Set non-toolchain portion of runtime path of "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/lib/stage_ros2/stage_ros2" to ""
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/ament_index/resource_index/package_run_dependencies/stage_ros2
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/ament_index/resource_index/parent_prefix_path/stage_ros2
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/environment/ament_prefix_path.sh
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/environment/ament_prefix_path.dsv
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/environment/path.sh
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/environment/path.dsv
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/local_setup.bash
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/local_setup.sh
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/local_setup.zsh
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/local_setup.dsv
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/package.dsv
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/ament_index/resource_index/packages/stage_ros2
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/cmake/stage_ros2Config.cmake
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/cmake/stage_ros2Config-version.cmake
+[11.738s] -- Installing: /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage_ros2/share/stage_ros2/package.xml
+[11.740s] Invoked command in '/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2' returned '0': CMAKE_PREFIX_PATH=/home/juan/turtlebot/install/turtlebot_rviz:/home/juan/turtlebot/install/scan_to_cloud2:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_coordinator:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_planning:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_intervention:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/turtlebot_localization:/home/juan/Documents/IFROS/Hands_on/Manitas_On/install/perception_module:/home/juan/tutorial/install/my_py_pkg:/home/juan/tutorial/install/excercice_1:/home/juan/ros2_ws/install/py_pubsub:/home/juan/ros2_ws/install/my_package:/opt/ros/jazzy:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage:${CMAKE_PREFIX_PATH} DEBUGINFOD_URLS=https://debuginfod.ubuntu.com LD_LIBRARY_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib:${LD_LIBRARY_PATH} PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/bin:${PATH} PKG_CONFIG_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/x86_64-linux-gnu/pkgconfig:/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/lib/pkgconfig ROS_PACKAGE_PATH=/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/stage/share /usr/bin/cmake --install /home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2

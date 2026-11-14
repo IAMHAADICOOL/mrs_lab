@@ -52,7 +52,7 @@ def wrap_angle(angle):
 
 def vector_length(x, y):
     """Length of the vector (x, y)."""
-    return math.sqrt(x * x + y * y)
+    return float((float(x) * float(x) + float(y) * float(y)) ** 0.5)
 
 
 def limit_vector(x, y, max_length):
@@ -66,7 +66,7 @@ def limit_vector(x, y, max_length):
     return x, y
 
 
-def is_neighbour(my_robot, other_robot, neighbour_radius, fov_degrees):
+def is_neighbour(my_robot, other_robot, neighbour_radius, fov_degrees, obstacle_map=None):
     """Returns True if other_robot is inside the neighbourhood of my_robot.
 
     The neighbourhood is a circle of radius 'neighbour_radius' around the
@@ -82,35 +82,39 @@ def is_neighbour(my_robot, other_robot, neighbour_radius, fov_degrees):
         return False
 
     # If the full circle is visible, every robot that is close enough counts
-    if fov_degrees >= 360.0:
-        return True
+    if fov_degrees < 360.0:
 
-    # Rule 2: must be inside the field of view.
-    # angle_to_other is the direction from me to the other robot, measured along the world x-axis
-    angle_to_other = math.atan2(dy, dx)
-    
-    # How far is that direction from where I am heading?
-    angle_difference = wrap_angle(angle_to_other - my_robot.heading)
-    # angle_difference subtracts my heading from that, giving "how far is the other robot from straight ahead?"
-    # positive means it's to my left
-    # negative means it's to my right
-    half_fov = math.radians(fov_degrees) / 2.0
+        # Rule 2: must be inside the field of view.
+        # angle_to_other is the direction from me to the other robot, measured along the world x-axis
+        angle_to_other = math.atan2(dy, dx)
+        
+        # How far is that direction from where I am heading?
+        angle_difference = wrap_angle(angle_to_other - my_robot.heading)
+        # angle_difference subtracts my heading from that, giving "how far is the other robot from straight ahead?"
+        # positive means it's to my left
+        # negative means it's to my right
+        half_fov = math.radians(fov_degrees) / 2.0
 
-    # if the other robot is within the fov, it can either be on right or on left, 
-    # so we take the absolute value of the angle difference and compare it to half the fov
-    if abs(angle_difference) <= half_fov:
-        return True
-    return False
+        # if the other robot is within the fov, it can either be on right or on left, 
+        # so we take the absolute value of the angle difference and compare it to half the fov
+        if abs(angle_difference) <= half_fov:
+            return True
+        
+    if obstacle_map is not None:
+        if not obstacle_map.has_line_of_sight(my_robot.x, my_robot.y, other_robot.x, other_robot.y):
+            return False
+
+    return True
 
 
-def find_neighbours(my_robot, all_robots, neighbour_radius, fov_degrees):
+def find_neighbours(my_robot, all_robots, neighbour_radius, fov_degrees, obstacle_map=None):
     """Returns the list N_i: all robots that my_robot can see."""
     neighbours = []
     for other_robot in all_robots:
         # A robot is not its own neighbour (j != i in the formula)
         if other_robot.robot_id == my_robot.robot_id:
             continue
-        if is_neighbour(my_robot, other_robot, neighbour_radius, fov_degrees):
+        if is_neighbour(my_robot, other_robot, neighbour_radius, fov_degrees, obstacle_map):
             neighbours.append(other_robot)
     return neighbours
 

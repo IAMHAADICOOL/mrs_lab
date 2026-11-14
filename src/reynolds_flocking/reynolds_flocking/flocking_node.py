@@ -33,6 +33,7 @@ from reynolds_flocking.obstacle_avoidance import ObstacleMap
 from reynolds_flocking.obstacle_avoidance import steer_to_avoid
 from reynolds_flocking.obstacle_avoidance import touch_sensor
 from reynolds_flocking.obstacle_avoidance import force_field
+from reynolds_flocking.navigation import Navigation
 
 
 class FlockingNode(Node):
@@ -68,6 +69,11 @@ class FlockingNode(Node):
 
         self.combine_mode = self.declare_parameter('combine_mode', 'weighted_sum').value
 
+        self.goal_x = self.declare_parameter('goal_x', 4.0).value
+        self.goal_y = self.declare_parameter('goal_y', 4.0).value
+        self.slowdown_radius = self.declare_parameter('slowdown_radius', 1.5).value
+        self.weight_goal = self.declare_parameter('weight_goal', 0.5).value
+        self.navigation_map = None
         # Time between two control steps, in seconds (dt in v = v + a * dt)
         self.dt = 1.0 / self.control_rate
 
@@ -110,11 +116,18 @@ class FlockingNode(Node):
                 self.create_publisher(Vector3Stamped, '/' + name + '/flocking/obstacle', 10))
             self.total_publishers.append(
                 self.create_publisher(Vector3Stamped, '/' + name + '/flocking/total_acceleration', 10))
+            
 
             # All robots use the same callback. The callback finds out which
             # robot the message belongs to from msg.header.frame_id.
             self.create_subscription(Odometry, '/' + name + '/odom', self.odom_callback, 10)
-
+        
+        self.goal_info_pub = self.create_publisher(
+            Vector3Stamped, '/flocking/goal_info', 10)
+        self.centroid_pos_pub = self.create_publisher(
+            Vector3Stamped, '/flocking/centroid_distance', 10)
+        self.centroid_vel_pub = self.create_publisher(
+            Vector3Stamped, '/flocking/centroid_velocity', 10)
         # The map server sends the map only once, and keeps it for late
         # subscribers ("transient local"). Our subscriber must ask for that too.
         # the following QoS settings are required after checking the 
@@ -162,6 +175,7 @@ class FlockingNode(Node):
 
     def map_callback(self, msg):
         self.obstacle_map = ObstacleMap(msg)
+        self.navigation_map = Navigation(msg, self.goal_x, self.goal_y)
         self.get_logger().info(
             'Map received: ' + str(msg.info.width) + ' x ' + str(msg.info.height)
             + ' cells, ' + str(msg.info.resolution) + ' m per cell')
@@ -182,6 +196,7 @@ class FlockingNode(Node):
             self.get_logger().warn('No map received yet, obstacle avoidance is off for now',
                                    throttle_duration_sec=2.0)
 
+
         # Compute the new velocity of every robot first 
         results = []
         for robot in self.robots:
@@ -200,12 +215,58 @@ class FlockingNode(Node):
             self.send_velocity(robot)
             self.publish_accelerations(robot_id, result)
 
+        sum_x = 0.0
+        sum_y = 0.0
+        sum_vx = 0.0
+        sum_vy = 0.0
+
+        for robot in self.robots:
+            sum_x = sum_x + robot.x
+            sum_y = sum_y + robot.y
+            sum_vx = sum_vx + robot.measured_vx
+            sum_vy = sum_vy + robot.measured_vy
+
+        centroid_x = sum_x / self.num_robots
+        centroid_y = sum_y / self.num_robots
+        dist_centroid_to_goal = vector_length(self.goal_x - centroid_x, self.goal_y - centroid_y)
+
+        mean_vx = sum_vx / self.num_robots
+        mean_vy = sum_vy / self.num_robots
+        mean_speed = vector_length(mean_vx, mean_vy)
+
+        now = self.get_clock().now().to_msg()
+
+        # Save goal parameters inside the bag (x=goal_x, y=goal_y, z=slowdown_radius)
+        msg_info = Vector3Stamped()
+        msg_info.header.stamp = now
+        msg_info.header.frame_id = 'map'
+        msg_info.vector.x = float(self.goal_x)
+        msg_info.vector.y = float(self.goal_y)
+        msg_info.vector.z = float(self.slowdown_radius)
+        self.goal_info_pub.publish(msg_info)
+
+        msg_dist = Vector3Stamped()
+        msg_dist.header.stamp = now
+        msg_dist.header.frame_id = 'map'
+        msg_dist.vector.x = float(centroid_x)
+        msg_dist.vector.y = float(centroid_y)
+        msg_dist.vector.z = float(dist_centroid_to_goal)
+        self.centroid_pos_pub.publish(msg_dist)
+
+        msg_vel = Vector3Stamped()
+        msg_vel.header.stamp = now
+        msg_vel.header.frame_id = 'map'
+        msg_vel.vector.x = float(mean_vx)
+        msg_vel.vector.y = float(mean_vy)
+        msg_vel.vector.z = float(mean_speed)
+        self.centroid_vel_pub.publish(msg_vel)
+
     def compute_robot(self, robot):
         """All the flocking math for one robot. Returns a dictionary with
         every acceleration and the new velocity."""
 
         # 1: who can I see?
-        neighbours = find_neighbours(robot, self.robots, self.neighbour_radius, self.fov_degrees)
+        neighbours = find_neighbours(robot, self.robots, self.neighbour_radius, self.fov_degrees, self.obstacle_map)
 
         # 2: the three Reynolds rules
         separation_x, separation_y = separation_rule(
@@ -216,17 +277,26 @@ class FlockingNode(Node):
         # 3: obstacle avoidance
         obstacle_x, obstacle_y = self.compute_obstacle_acceleration(robot)
 
+        # 3.5: goal attraction (navigation)
+
+        if self.navigation_map is not None:
+            goal_x, goal_y = self.navigation_map.goal_attraction(
+                robot, self.slowdown_radius, self.weight_goal, self.max_speed)
+        else:
+            goal_x, goal_y = 0.0, 0.0
+
         # 4: combine everything into one acceleration
         if self.combine_mode == 'priority':
             total_x, total_y = self.combine_with_priority(
                 [[obstacle_x, obstacle_y],
                  [separation_x, separation_y],
+                 [goal_x, goal_y],
                  [alignment_x, alignment_y],
                  [cohesion_x, cohesion_y]])
         else:
             # Weighted sum (the weights are already inside each rule)
-            total_x = separation_x + alignment_x + cohesion_x + obstacle_x
-            total_y = separation_y + alignment_y + cohesion_y + obstacle_y
+            total_x = separation_x + alignment_x + cohesion_x + obstacle_x + goal_x
+            total_y = separation_y + alignment_y + cohesion_y + obstacle_y + goal_y
             # A real robot cannot accelerate faster than its motors allow
             total_x, total_y = limit_vector(total_x, total_y, self.max_acceleration)
 
@@ -298,21 +368,35 @@ class FlockingNode(Node):
         return total_x, total_y
 
     def limit_speed(self, vx, vy, robot):
-        """Keep the speed between min_speed and max_speed."""
+        """Keep the speed between min_speed and max_speed, 
+        allowing robots to slow down and stop inside slowdown_radius."""
         speed = vector_length(vx, vy)
+
+        #gets the distance from the robot to the goal
+        dist_to_goal = vector_length(self.goal_x - robot.x, self.goal_y - robot.y)
+
+        #if the distance to de goal is lower than the radius
+        if dist_to_goal < self.slowdown_radius:
+            # if the robot is almost at the goal the speed is zero
+            if dist_to_goal < 0.1:
+                effective_min_speed = 0.0
+            #if not the speed changes within a ration
+            else:
+                effective_min_speed = self.min_speed * (dist_to_goal / self.slowdown_radius)
+        else:
+            effective_min_speed = self.min_speed
 
         if speed > self.max_speed:
             vx = vx / speed * self.max_speed
             vy = vy / speed * self.max_speed
-        elif speed < self.min_speed:
+        elif speed < effective_min_speed:
+            #this garanties that even if the speed is lower than the min_speed the robot can stop
             if speed > 0.000001:
-                # Same direction, but at least min_speed
-                vx = vx / speed * self.min_speed
-                vy = vy / speed * self.min_speed
+                vx = vx / speed * effective_min_speed
+                vy = vy / speed * effective_min_speed
             else:
-                # Velocity is exactly zero: keep going along the last heading
-                vx = math.cos(robot.heading) * self.min_speed
-                vy = math.sin(robot.heading) * self.min_speed
+                vx = math.cos(robot.heading) * effective_min_speed
+                vy = math.sin(robot.heading) * effective_min_speed
 
         return vx, vy
 
@@ -343,8 +427,8 @@ class FlockingNode(Node):
         world_vy = robot.command_vy
 
         message = Twist()
-        message.linear.x = math.cos(robot.yaw) * world_vx + math.sin(robot.yaw) * world_vy
-        message.linear.y = -math.sin(robot.yaw) * world_vx + math.cos(robot.yaw) * world_vy
+        message.linear.x = float(math.cos(robot.yaw) * world_vx + math.sin(robot.yaw) * world_vy)
+        message.linear.y = float(-math.sin(robot.yaw) * world_vx + math.cos(robot.yaw) * world_vy)
         message.angular.z = 0.0
         self.velocity_publishers[robot.robot_id].publish(message)
 
@@ -365,8 +449,8 @@ class FlockingNode(Node):
         message = Vector3Stamped()
         message.header.stamp = stamp
         message.header.frame_id = 'map'
-        message.vector.x = x
-        message.vector.y = y
+        message.vector.x = float(x)
+        message.vector.y = float(y)
         message.vector.z = 0.0
         publisher.publish(message)
 
