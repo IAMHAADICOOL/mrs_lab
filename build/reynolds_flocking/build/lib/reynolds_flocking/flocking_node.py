@@ -13,7 +13,7 @@
 
 import math
 import random
-
+import numpy as np
 import rclpy
 from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
@@ -176,6 +176,21 @@ class FlockingNode(Node):
     def map_callback(self, msg):
         self.obstacle_map = ObstacleMap(msg)
         self.navigation_map = Navigation(msg, self.goal_x, self.goal_y)
+
+        # Save the OccupancyGrid data so plot_flocking.py can always draw the map
+        # even after the simulator has been closed.
+        try:
+            grid = np.array(msg.data).reshape((msg.info.height, msg.info.width))
+            extent = np.array([
+                msg.info.origin.position.x,
+                msg.info.origin.position.x + msg.info.width * msg.info.resolution,
+                msg.info.origin.position.y,
+                msg.info.origin.position.y + msg.info.height * msg.info.resolution,
+            ])
+            np.savez('/tmp/flocking_last_map.npz', grid=grid, extent=extent)
+        except Exception as e:
+            self.get_logger().warn(f'Could not cache map to /tmp/flocking_last_map.npz: {e}')
+
         self.get_logger().info(
             'Map received: ' + str(msg.info.width) + ' x ' + str(msg.info.height)
             + ' cells, ' + str(msg.info.resolution) + ' m per cell')
@@ -368,30 +383,26 @@ class FlockingNode(Node):
         return total_x, total_y
 
     def limit_speed(self, vx, vy, robot):
-        """Keep the speed between min_speed and max_speed,
-        allowing all 10 robots to settle and stop inside slowdown_radius."""
+        """Keep the speed between min_speed and max_speed.
+        Inside slowdown_radius, navigation.py already scales down the speed,
+        so here we only disable min_speed and stop micro-oscillations."""
         speed = vector_length(vx, vy)
         dist_to_goal = vector_length(self.goal_x - robot.x, self.goal_y - robot.y)
 
-        # Verify there is no wall between the robot and the goal before stopping
         can_see_goal = (
             self.obstacle_map is None or
             self.obstacle_map.has_line_of_sight(robot.x, robot.y, self.goal_x, self.goal_y)
         )
-
+        # When the distans of the robot is lower than the slowdown radius the minimum speed change to be zero
         if dist_to_goal < self.slowdown_radius and can_see_goal:
-            # 1. Turn off minimum speed requirement for ALL robots inside the goal zone
             effective_min_speed = 0.0
 
-            # 2. Apply viscous damping (friction) so Separation + Goal forces
-            #    settle into a static equilibrium without oscillating forever
-            vx = vx * 0.85
-            vy = vy * 0.85
-            speed = vector_length(vx, vy)
-
-            # 3. Deadband: once speed is very small, lock the robot in place
-            if speed < 0.02:
-                return 0.0, 0.0
+            if speed < 0.08:
+                vx = vx * 0.90
+                vy = vy * 0.90
+                speed = vector_length(vx, vy)
+                if speed < 0.02:
+                    return 0.0, 0.0
         else:
             effective_min_speed = self.min_speed
 

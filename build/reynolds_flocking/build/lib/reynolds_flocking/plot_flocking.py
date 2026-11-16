@@ -21,6 +21,10 @@ import os
 
 import matplotlib
 import numpy as np
+import rclpy
+from rclpy.node import Node
+from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
+from nav_msgs.msg import OccupancyGrid
 import rosbag2_py
 import yaml
 
@@ -32,6 +36,40 @@ from rosidl_runtime_py.utilities import get_message
 # Actual velocity is measured over this many odom messages. Odom arrives
 # 100 times per second, so 20 messages is 0.2 seconds.
 ACTUAL_VELOCITY_MESSAGES = 20
+
+
+def fetch_map_from_ros():
+    """Subscribes to /map using the exact same TRANSIENT_LOCAL QoS as flocking_node.py."""
+    received = {'msg': None}
+
+    class MapListener(Node):
+        def __init__(self):
+            super().__init__('plot_flocking_map_listener')
+            map_qos = QoSProfile(depth=1)
+            map_qos.durability = DurabilityPolicy.TRANSIENT_LOCAL
+            map_qos.reliability = ReliabilityPolicy.RELIABLE
+            self.create_subscription(OccupancyGrid, '/map', self.map_callback, map_qos)
+
+        def map_callback(self, msg):
+            received['msg'] = msg
+
+    try:
+        rclpy.init()
+        node = MapListener()
+        for _ in range(10):
+            rclpy.spin_once(node, timeout_sec=0.1)
+            if received['msg'] is not None:
+                break
+        node.destroy_node()
+        rclpy.shutdown()
+    except Exception:
+        try:
+            if rclpy.ok():
+                rclpy.shutdown()
+        except Exception:
+            pass
+
+    return received['msg']
 
 
 def read_config_parameters():
@@ -90,6 +128,11 @@ def read_bag(bag_folder):
 
         if topic_name == '/map':
             map_message = deserialize_message(raw_data, message_classes[topic_name])
+            continue
+
+        if topic_name == '/flocking/goal_info':
+            message = deserialize_message(raw_data, message_classes[topic_name])
+            bag_goal_info = (message.vector.x, message.vector.y, message.vector.z)
             continue
 
         # A topic name looks like /robot_3/cmd_vel or /robot_3/flocking/alignment.
@@ -282,6 +325,11 @@ def plot_trajectories(robots, centroid_data, map_message, goal_x, goal_y, slowdo
     """Plots 2D trajectories of all robots, the swarm centroid, the goal, and map obstacles."""
     figure, axis = pyplot.subplots(1, 1, figsize=(8, 8))
 
+    # 1. If /map was not in the bag, try fetching it live from /map (same QoS as flocking_node.py)
+    if map_message is None:
+        map_message = fetch_map_from_ros()
+
+    # 2. Draw map from OccupancyGrid message (if obtained from bag or live ROS topic)
     if map_message is not None:
         info = map_message.info
         grid = np.array(map_message.data).reshape((info.height, info.width))
@@ -293,6 +341,20 @@ def plot_trajectories(robots, centroid_data, map_message, goal_x, goal_y, slowdo
             info.origin.position.y + info.height * info.resolution,
         ]
         axis.imshow(wall_mask, cmap='Greys', origin='lower', extent=extent, alpha=0.8, vmin=0, vmax=1)
+        axis.set_xlim(extent[0], extent[1])
+        axis.set_ylim(extent[2], extent[3])
+    # 3. Fallback: if Stage was already closed, load the OccupancyGrid cached by flocking_node.py
+    elif os.path.exists('/tmp/flocking_last_map.npz'):
+        try:
+            cached = np.load('/tmp/flocking_last_map.npz')
+            grid = cached['grid']
+            extent = cached['extent'].tolist()
+            wall_mask = np.where(grid >= 50, 1.0, 0.0)
+            axis.imshow(wall_mask, cmap='Greys', origin='lower', extent=extent, alpha=0.8, vmin=0, vmax=1)
+            axis.set_xlim(extent[0], extent[1])
+            axis.set_ylim(extent[2], extent[3])
+        except Exception as e:
+            print(f'Could not load cached map: {e}')
 
     for robot_id in sorted(robots.keys()):
         r = robots[robot_id]
@@ -300,7 +362,7 @@ def plot_trajectories(robots, centroid_data, map_message, goal_x, goal_y, slowdo
             continue
         line, = axis.plot(r['odom_x'], r['odom_y'], linewidth=1.2, alpha=0.75, label=f'robot_{robot_id}')
         axis.plot(r['odom_x'][0], r['odom_y'][0], 'o', color=line.get_color(), markersize=4)
-        axis.plot(r['odom_x'][-1], r['odom_y'][-1], 's', color=line.get_color(), markersize=5)
+        axis.plot(r['odom_x'][-1], r['odom_y'][-1], '^', color=line.get_color(), markersize=5)
 
     axis.plot(centroid_data['x'], centroid_data['y'], 'k--', linewidth=2.2, label='Swarm Centroid')
     axis.plot(goal_x, goal_y, 'r*', markersize=15, label=f'Goal ({goal_x}, {goal_y})')

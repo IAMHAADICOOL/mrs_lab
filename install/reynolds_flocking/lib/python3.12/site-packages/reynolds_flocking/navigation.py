@@ -50,7 +50,7 @@ class Navigation:
         if self.walls[goal_row, goal_col]:
             return
 
-        # Create a a map initialized to all False to mark
+        # Create a map initialized to all False to mark
         # cells that are within a 2-cell radius of any wall.
         near_wall = np.zeros((self.height, self.width), dtype=bool)
         # 5x5 neighborhood around each cell
@@ -101,14 +101,14 @@ class Navigation:
                             
 
     def save_field_image(self, filename='attraction_field.png'):
-        """Guarda una imagen del Wavefront (mapa de calor + flechas de dirección)."""
+        """To save teh Wavefront image"""
         
-        matplotlib.use('Agg')  # Para guardar sin bloquear el nodo de ROS
+        matplotlib.use('Agg')
         
 
         fig, ax = plt.subplots(figsize=(8, 8))
 
-        # 1. Preparar la matriz para graficar (ocultar paredes/infinitos con NaN)
+        # 1. Prepare the image matrix
         plot_grid = np.where(np.isinf(self.dist_grid), np.nan, self.dist_grid)
 
         extent = [
@@ -118,15 +118,15 @@ class Navigation:
             self.origin_y + self.height * self.resolution
         ]
 
-        # 2. Pintar las paredes en negro y el campo de distancias en colores (viridis)
+        # 2. Set walls to blac and color the distance depending on their value
         ax.imshow(self.walls, cmap='Greys', origin='lower', extent=extent, vmin=0, vmax=1)
         im = ax.imshow(plot_grid, cmap='viridis_r', origin='lower', extent=extent, alpha=0.85)
         plt.colorbar(im, ax=ax, label='Distancia al Goal por el laberinto [m]')
 
-        # 3. Calcular y dibujar las flechas del campo de atracción (gradiente)
-        # (-gy, -gx) apunta hacia donde disminuye la distancia (hacia el Goal)
+        # 3. draw the arrows of how is the attraction field pulling
+        # they pint where the distance decreaces
         gy, gx = np.gradient(plot_grid)
-        step = max(1, self.width // 25)  # Dibujar ~25x25 flechas para que se vea limpio
+        step = max(1, self.width // 25) 
 
         rows = np.arange(0, self.height, step)
         cols = np.arange(0, self.width, step)
@@ -137,7 +137,7 @@ class Navigation:
         U = -gx[R, C]
         V = -gy[R, C]
 
-        # Normalizar el tamaño de las flechas para que todas se vean claras
+        # normalice arrows size
         norm = np.hypot(U, V)
         valid = (norm > 0) & (~np.isnan(norm))
         U[valid] /= norm[valid]
@@ -145,7 +145,7 @@ class Navigation:
 
         ax.quiver(X[valid], Y[valid], U[valid], V[valid], color='white', scale=30, width=0.003)
 
-        # 4. Marcar el Goal
+        # 4. Marks goal
         ax.plot(self.goal_x, self.goal_y, 'r*', markersize=16, label=f'Goal ({self.goal_x}, {self.goal_y})')
         ax.set_title('Attraction Field (Wavefront Distance & Force Vectors)')
         ax.set_xlabel('x [m]')
@@ -223,7 +223,7 @@ class Navigation:
             distance = direct_distance
 
         else:
-            # Create a window of 5X5 on the robot
+            # Create a window of 3X3 on the robot
             row_min = max(0, row - 1)
             row_max = min(self.height, row + 2)
             col_min = max(0, col - 1)
