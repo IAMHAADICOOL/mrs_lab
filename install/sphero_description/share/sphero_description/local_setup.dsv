@@ -1,2 +1,1 @@
-source;share/sphero_description/environment/ament_prefix_path.sh
-source;share/sphero_description/environment/path.sh
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_description/ament_cmake_environment_hooks/local_setup.dsv

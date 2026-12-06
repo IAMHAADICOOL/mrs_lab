@@ -1,12 +1,1 @@
-include "definitions.inc"
-
-# load an environment bitmap
-floorplan
-(
-	name "random_10x10"
-	bitmap "../maps/random_10x10/random_10x10.bmp"
-	size [10 10 1]  # duzina sirina visina
-	pose [ 0 0 0 0 ]
-)
-
-# throw in robots
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/sphero_stage/config/world_templates/random_10x10.temp

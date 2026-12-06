@@ -1,5 +1,0 @@
-  File "/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/install/reynolds_flocking/lib/python3.12/site-packages/reynolds_flocking/plot_flocking.py", line 291
-    match = re.search(r'map_name:\s*['"]?([a-zA-Z0-9_]+)['"]?', text)
-                                                           ^
-SyntaxError: closing parenthesis ']' does not match opening parenthesis '('
-

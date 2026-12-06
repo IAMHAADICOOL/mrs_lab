@@ -4,3 +4,6 @@ source;share/reynolds_flocking/hook/pythonpath.sh
 source;share/reynolds_flocking/hook/ament_prefix_path.ps1
 source;share/reynolds_flocking/hook/ament_prefix_path.dsv
 source;share/reynolds_flocking/hook/ament_prefix_path.sh
+source;../../build/reynolds_flocking/share/reynolds_flocking/hook/pythonpath_develop.ps1
+source;../../build/reynolds_flocking/share/reynolds_flocking/hook/pythonpath_develop.dsv
+source;../../build/reynolds_flocking/share/reynolds_flocking/hook/pythonpath_develop.sh

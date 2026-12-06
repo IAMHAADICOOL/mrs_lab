@@ -31,8 +31,18 @@ reynolds_flocking:
     touch_distance: 0.2             # steer: touch sensor range (m)
     field_width: 0.15               # field: distance where the push is strongest (m)
 
-    goal_x: -2.5
-    goal_y: -3.8
+    # goal_x: 3.5
+    # goal_y: 3.5
+
+    # goal_x: 3.5
+    # goal_y: -3.5
+
+    # goal_x: -2.5
+    # goal_y: -3.8
+
+    goal_x: -3.5
+    goal_y: 4.0
+
     slowdown_radius: 0.8
     weight_goal: 0.3
 

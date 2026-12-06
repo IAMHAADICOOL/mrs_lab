@@ -100,61 +100,7 @@ class Navigation:
                             queue.append((nrow, ncol))
                             
 
-    def save_field_image(self, filename='attraction_field.png'):
-        """To save teh Wavefront image"""
-        
-        matplotlib.use('Agg')
-        
-
-        fig, ax = plt.subplots(figsize=(8, 8))
-
-        # 1. Prepare the image matrix
-        plot_grid = np.where(np.isinf(self.dist_grid), np.nan, self.dist_grid)
-
-        extent = [
-            self.origin_x,
-            self.origin_x + self.width * self.resolution,
-            self.origin_y,
-            self.origin_y + self.height * self.resolution
-        ]
-
-        # 2. Set walls to blac and color the distance depending on their value
-        ax.imshow(self.walls, cmap='Greys', origin='lower', extent=extent, vmin=0, vmax=1)
-        im = ax.imshow(plot_grid, cmap='viridis_r', origin='lower', extent=extent, alpha=0.85)
-        plt.colorbar(im, ax=ax, label='Distancia al Goal por el laberinto [m]')
-
-        # 3. draw the arrows of how is the attraction field pulling
-        # they pint where the distance decreaces
-        gy, gx = np.gradient(plot_grid)
-        step = max(1, self.width // 25) 
-
-        rows = np.arange(0, self.height, step)
-        cols = np.arange(0, self.width, step)
-        C, R = np.meshgrid(cols, rows)
-
-        X = self.origin_x + (C + 0.5) * self.resolution
-        Y = self.origin_y + (R + 0.5) * self.resolution
-        U = -gx[R, C]
-        V = -gy[R, C]
-
-        # normalice arrows size
-        norm = np.hypot(U, V)
-        valid = (norm > 0) & (~np.isnan(norm))
-        U[valid] /= norm[valid]
-        V[valid] /= norm[valid]
-
-        ax.quiver(X[valid], Y[valid], U[valid], V[valid], color='white', scale=30, width=0.003)
-
-        # 4. Marks goal
-        ax.plot(self.goal_x, self.goal_y, 'r*', markersize=16, label=f'Goal ({self.goal_x}, {self.goal_y})')
-        ax.set_title('Attraction Field (Wavefront Distance & Force Vectors)')
-        ax.set_xlabel('x [m]')
-        ax.set_ylabel('y [m]')
-        ax.legend(loc='upper right')
-
-        fig.tight_layout()
-        fig.savefig(filename, dpi=200)
-        plt.close(fig)
+    
 
 
     def is_wall(self, x, y):
@@ -211,10 +157,10 @@ class Navigation:
 
         #since we have a radius where if the distance of the robot from the goal is lower than it
         #the robot will start to slow down, but since we have a wavefront method, we are compering 2
-        #distances. For example here if direct_distance is 0.5 and teh slowdown_radius is 1.5, the 
+        #distances. For example here if direct_distance is 0.5 and the slowdown_radius is 1.5, the 
         # robot will star slowing down. 
         #the second condition verify if the map cell distance to the goal is lower than the radius.
-        #with this the robot will se that probably there is a wall between him and the goal.
+        #with this the robot will see that probably there is a wall between him and the goal.
         # following with the last example imagine that dist_grid is 8m and slowdown_radius is 1.5m
         # here is where it comes to play this condition.
         if direct_distance < slowdown_radius and self.dist_grid[row, col] < slowdown_radius and self.has_line_of_sight(x_robot, y_robot, self.goal_x, self.goal_y):
@@ -236,7 +182,7 @@ class Navigation:
             # get the index of the row and col from the previews index
             best_row_local, best_col_local = np.unravel_index(min_distance, window.shape)
 
-            # since the preview index are local on the window of 5X5 now we get the 
+            # since the preview index are local on the window of 3X3 now we get the 
             # global index from the map
             best_row = int(row_min + best_row_local)
             best_col = int(col_min + best_col_local)
@@ -250,6 +196,7 @@ class Navigation:
 
             
             grid_dist = float(self.dist_grid[row, col])
+            
             if math.isinf(grid_dist):
                 distance = direct_distance
             else:
@@ -282,3 +229,58 @@ class Navigation:
 
 
 
+    def save_field_image(self, filename='attraction_field.png'):
+            """To save teh Wavefront image"""
+            
+            matplotlib.use('Agg')
+            
+
+            fig, ax = plt.subplots(figsize=(8, 8))
+
+            # 1. Prepare the image matrix
+            plot_grid = np.where(np.isinf(self.dist_grid), np.nan, self.dist_grid)
+
+            extent = [
+                self.origin_x,
+                self.origin_x + self.width * self.resolution,
+                self.origin_y,
+                self.origin_y + self.height * self.resolution
+            ]
+
+            # 2. Set walls to blac and color the distance depending on their value
+            ax.imshow(self.walls, cmap='Greys', origin='lower', extent=extent, vmin=0, vmax=1)
+            im = ax.imshow(plot_grid, cmap='viridis_r', origin='lower', extent=extent, alpha=0.85)
+            plt.colorbar(im, ax=ax, label='Distancia al Goal por el laberinto [m]')
+
+            # 3. draw the arrows of how is the attraction field pulling
+            # they pint where the distance decreaces
+            gy, gx = np.gradient(plot_grid)
+            step = max(1, self.width // 25) 
+
+            rows = np.arange(0, self.height, step)
+            cols = np.arange(0, self.width, step)
+            C, R = np.meshgrid(cols, rows)
+
+            X = self.origin_x + (C + 0.5) * self.resolution
+            Y = self.origin_y + (R + 0.5) * self.resolution
+            U = -gx[R, C]
+            V = -gy[R, C]
+
+            # normalice arrows size
+            norm = np.hypot(U, V)
+            valid = (norm > 0) & (~np.isnan(norm))
+            U[valid] /= norm[valid]
+            V[valid] /= norm[valid]
+
+            ax.quiver(X[valid], Y[valid], U[valid], V[valid], color='white', scale=30, width=0.003)
+
+            # 4. Marks goal
+            ax.plot(self.goal_x, self.goal_y, 'r*', markersize=16, label=f'Goal ({self.goal_x}, {self.goal_y})')
+            ax.set_title('Attraction Field (Wavefront Distance & Force Vectors)')
+            ax.set_xlabel('x [m]')
+            ax.set_ylabel('y [m]')
+            ax.legend(loc='upper right')
+
+            fig.tight_layout()
+            fig.savefig(filename, dpi=200)
+            plt.close(fig)

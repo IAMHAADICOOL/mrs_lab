@@ -1,3 +1,1 @@
-source;share/stage_ros2/environment/ament_prefix_path.sh
-source;share/stage_ros2/environment/library_path.sh
-source;share/stage_ros2/environment/path.sh
+/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/ament_cmake_environment_hooks/local_setup.dsv

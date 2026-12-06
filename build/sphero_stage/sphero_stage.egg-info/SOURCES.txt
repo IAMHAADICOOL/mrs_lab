@@ -1,13 +1,6 @@
-README.md
 package.xml
 setup.cfg
 setup.py
-../../../build/sphero_stage/sphero_stage.egg-info/PKG-INFO
-../../../build/sphero_stage/sphero_stage.egg-info/SOURCES.txt
-../../../build/sphero_stage/sphero_stage.egg-info/dependency_links.txt
-../../../build/sphero_stage/sphero_stage.egg-info/requires.txt
-../../../build/sphero_stage/sphero_stage.egg-info/top_level.txt
-../../../build/sphero_stage/sphero_stage.egg-info/zip-safe
 config/maps/empty_10x10/empty_10x10.bmp
 config/maps/empty_10x10/empty_10x10.yaml
 config/maps/empty_3x3/empty_3x3.bmp
@@ -33,6 +26,9 @@ launch/sphero_sim.rviz
 launch/start.launch.py
 resource/sphero_stage
 sphero_stage/__init__.py
-test/test_copyright.py
-test/test_flake8.py
-test/test_pep257.py
+sphero_stage.egg-info/PKG-INFO
+sphero_stage.egg-info/SOURCES.txt
+sphero_stage.egg-info/dependency_links.txt
+sphero_stage.egg-info/requires.txt
+sphero_stage.egg-info/top_level.txt
+sphero_stage.egg-info/zip-safe

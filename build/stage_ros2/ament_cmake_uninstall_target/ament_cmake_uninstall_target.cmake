@@ -55,3 +55,6 @@ endforeach()
 message(STATUS "Execute custom uninstall script")
 
 # begin of custom uninstall code
+
+# uninstall files installed using the symlink install functions
+include("/home/juan/Documents/IFROS/Multi_robot_systems/Lab2/mrs_lab1/build/stage_ros2/ament_cmake_symlink_install/ament_cmake_symlink_install_uninstall_script.cmake")
