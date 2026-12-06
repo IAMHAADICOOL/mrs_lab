@@ -16,8 +16,7 @@ from PIL import Image
 
 WS = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..'))
 sys.path.insert(0, WS + '/src/reynolds_flocking')
-from reynolds_flocking import navigation as nav            # noqa: E402
-from reynolds_flocking import obstacle_avoidance as oa      # noqa: E402
+from reynolds_flocking import navigation as nav, obstacle_avoidance as oa  # noqa: E402
 
 MAPS = WS + '/src/sphero_simulation/sphero_stage/config/maps/'
 OUT = WS + '/flocking_logs/plots/report/'

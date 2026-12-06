@@ -23,23 +23,9 @@ from geometry_msgs.msg import PoseStamped, Twist, Vector3Stamped
 from nav_msgs.msg import OccupancyGrid, Odometry, Path
 from visualization_msgs.msg import MarkerArray
 
-from reynolds_flocking.reynolds_rules import RobotState
-from reynolds_flocking.reynolds_rules import find_neighbours
-from reynolds_flocking.reynolds_rules import separation_rule
-from reynolds_flocking.reynolds_rules import alignment_rule
-from reynolds_flocking.reynolds_rules import cohesion_rule
-from reynolds_flocking.reynolds_rules import vector_length
-from reynolds_flocking.reynolds_rules import limit_vector
-from reynolds_flocking.obstacle_avoidance import ObstacleMap
-from reynolds_flocking.obstacle_avoidance import steer_to_avoid
-from reynolds_flocking.obstacle_avoidance import touch_sensor
-from reynolds_flocking.obstacle_avoidance import force_field
-from reynolds_flocking.navigation import PathField
-from reynolds_flocking.navigation import goal_rule
-from reynolds_flocking.navigation import straight_to_goal
-from reynolds_flocking.navigation import build_heat_map_message
-from reynolds_flocking.navigation import build_route_message
-from reynolds_flocking.navigation import build_goal_markers
+from reynolds_flocking.reynolds_rules import RobotState, find_neighbours, separation_rule, alignment_rule, cohesion_rule, vector_length, limit_vector
+from reynolds_flocking.obstacle_avoidance import ObstacleMap, steer_to_avoid, touch_sensor, force_field
+from reynolds_flocking.navigation import PathField, goal_rule, straight_to_goal, build_heat_map_message, build_route_message, build_goal_markers
 
 
 class FlockingNode(Node):
