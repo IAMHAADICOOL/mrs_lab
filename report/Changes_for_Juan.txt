@@ -1,0 +1,7 @@
+1) Correct text in section 1.3 as per your navigation algorithm, like correct the statements which are not true for your robot, and for your implementations
+2) You will need to write Section 2.6
+3) Just the sentence above heading 2.6	
+4) You will also need to write section 2.7	
+5) Section 4 and Section 5 are yours to write
+6) Update section 6.1 if needed
+7) Rewrite section 6.4 and 6.5
