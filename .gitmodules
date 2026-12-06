@@ -5,3 +5,6 @@
 	path = src/stage_ros2
 	url = https://github.com/tuw-robotics/stage_ros2.git
 	branch = jazzy
+[submodule "src/mrs_docker_hero"]
+	path = src/mrs_docker_hero
+	url = https://github.com/larics/mrs_docker_hero.git
