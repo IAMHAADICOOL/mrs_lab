@@ -1,0 +1,40 @@
+# CHANGED: new file. hero_sim scenario for Lab 3, task 3b: four herovers at the Start of the
+# simple maze (lower left). The Finish is the upper right corner.
+#
+# Start the simulator with it (in the container):
+#     cd ~/ros2_ws/src/hero_sim/startup
+#     bash start.sh ~/ros2_ws/src/reynolds_flocking_hero/config/hero_simple_maze_4x4.yaml
+# and give the same file to the flocking:
+#     ros2 launch reynolds_flocking_hero flocking.launch.py scenario:=hero_simple_maze_4x4.yaml
+#
+# The robots start in the same corner as in hero_sim's config/mrs_world_example.yaml, but 0.6 m
+# apart (there: 0.4 to 0.5 m). The flocking keeps about 0.55 m between neighbours, so robots that
+# start closer are pushed apart hard at the start, and the ones near a wall can hit it.
+# The names must be herover_1, herover_2, ... in this order, the flocking node uses them.
+# hero_sim does not accept any other keys than the ones in its config/example.yaml.
+ground_robots:
+  - name: herover_1
+    pose: {x: -1.65, y: -1.7, yaw: 0.0}    # m, m, rad
+    drive: omni                           # omni can drive sideways
+    model: herover
+    radius: 0.17                          # m, the circle that stops it at walls and other robots
+  - name: herover_2
+    pose: {x: -1.05, y: -1.7, yaw: 0.0}
+    drive: omni
+    model: herover
+    radius: 0.17
+  - name: herover_3
+    pose: {x: -1.05, y: -1.1, yaw: 0.0}
+    drive: omni
+    model: herover
+    radius: 0.17
+  - name: herover_4
+    pose: {x: -1.65, y: -1.1, yaw: 0.0}
+    drive: omni
+    model: herover
+    radius: 0.17
+
+sim:
+  map: simple_maze_4x4     # a map from hero_sim/maps
+  wall_height: 0.1         # m, low enough to see the robots over the walls in RViz
+  collision: true          # robots stop at walls and at each other

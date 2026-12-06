@@ -1,0 +1,60 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- CHANGED: new file. PlotJuggler layout for Lab 3: commanded (cmd_vel) and actual (odom)
+     velocity of herover_1 to herover_4. Upper plot: vx of all robots, lower plot: vy of all
+     robots. Every robot has its own colour: dark for commanded, light for actual
+     (herover_1 blue, herover_2 orange, herover_3 green, herover_4 red). Both topics give the
+     velocity in the robot's own frame, so they can be compared directly. How to start
+     PlotJuggler with this layout: see "Lab 3" in the README of the workspace. -->
+<root>
+ <tabbed_widget parent="main_window" name="Main Window">
+  <Tab containers="1" tab_name="velocities">
+   <Container>
+    <DockSplitter orientation="-" count="2" sizes="0.5;0.5">
+     <DockArea name="vx of all robots: commanded (dark) and actual (light)">
+      <plot style="Lines" mode="TimeSeries" flip_x="false" flip_y="false">
+       <range left="0.000000" right="1.000000" bottom="-0.120000" top="0.120000"/>
+       <limitY/>
+       <curve name="/herover_1/cmd_vel/linear/x" color="#1f77b4"/>
+       <curve name="/herover_1/odom/twist/twist/linear/x" color="#aec7e8"/>
+       <curve name="/herover_2/cmd_vel/linear/x" color="#ff7f0e"/>
+       <curve name="/herover_2/odom/twist/twist/linear/x" color="#ffbb78"/>
+       <curve name="/herover_3/cmd_vel/linear/x" color="#2ca02c"/>
+       <curve name="/herover_3/odom/twist/twist/linear/x" color="#98df8a"/>
+       <curve name="/herover_4/cmd_vel/linear/x" color="#d62728"/>
+       <curve name="/herover_4/odom/twist/twist/linear/x" color="#ff9896"/>
+      </plot>
+     </DockArea>
+     <DockArea name="vy of all robots: commanded (dark) and actual (light)">
+      <plot style="Lines" mode="TimeSeries" flip_x="false" flip_y="false">
+       <range left="0.000000" right="1.000000" bottom="-0.120000" top="0.120000"/>
+       <limitY/>
+       <curve name="/herover_1/cmd_vel/linear/y" color="#1f77b4"/>
+       <curve name="/herover_1/odom/twist/twist/linear/y" color="#aec7e8"/>
+       <curve name="/herover_2/cmd_vel/linear/y" color="#ff7f0e"/>
+       <curve name="/herover_2/odom/twist/twist/linear/y" color="#ffbb78"/>
+       <curve name="/herover_3/cmd_vel/linear/y" color="#2ca02c"/>
+       <curve name="/herover_3/odom/twist/twist/linear/y" color="#98df8a"/>
+       <curve name="/herover_4/cmd_vel/linear/y" color="#d62728"/>
+       <curve name="/herover_4/odom/twist/twist/linear/y" color="#ff9896"/>
+      </plot>
+     </DockArea>
+    </DockSplitter>
+   </Container>
+  </Tab>
+  <currentTabIndex index="0"/>
+ </tabbed_widget>
+ <use_relative_time_offset enabled="1"/>
+ <Plugins>
+  <plugin ID="ROS2 Topic Subscriber">
+   <use_header_stamp value="false"/>
+   <discard_large_arrays value="true"/>
+   <max_array_size value="100"/>
+   <boolean_strings_to_number value="true"/>
+   <remove_suffix_from_strings value="true"/>
+   <selected_topics value="/herover_1/cmd_vel;/herover_1/odom;/herover_2/cmd_vel;/herover_2/odom;/herover_3/cmd_vel;/herover_3/odom;/herover_4/cmd_vel;/herover_4/odom"/>
+  </plugin>
+ </Plugins>
+ <previouslyLoaded_Streamer name="ROS2 Topic Subscriber"/>
+ <customMathEquations/>
+ <snippets/>
+</root>

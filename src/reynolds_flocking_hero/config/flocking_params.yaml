@@ -1,0 +1,85 @@
+# Parameters for the Reynolds flocking node.
+# num_robots is NOT set here: the launch file reads it from
+# the hero_sim scenario file (scenario:=...), so both always match.
+# CHANGED: the number of robots comes from the hero_sim scenario (was sphero_stage/launch/launch_params.yaml)
+#
+# CHANGED: Lab 3 maps: empty_4x4 and simple_maze_4x4 (4 x 4 m, hero_sim). The values below are
+# for both maps and for the real herovers. The Lab 2 values (10 x 10 m Stage maps, small Sphero
+# robots, up to 0.3 m/s) are written after "Lab 2:" in the CHANGED comments.
+
+reynolds_flocking:
+  ros__parameters:
+    control_rate: 20.0              # control steps per second (dt = 1 / control_rate)
+
+    # Neighbourhood (what a robot can "see")
+    # CHANGED: 1.5 m, so in the 4 x 4 m arena every herover sees the others. Lab 2: 1.0 or 2.0
+    neighbour_radius: 1.5           # metres
+    fov_degrees: 360.0              # field of view, 360 = sees all around. Lab 1 report: 270 (blind spot behind)
+
+    # Reynolds rule weights (c_s, c_a, c_c in the lecture formula)
+    # CHANGED: all weights are smaller, because the robots are 3 times slower (0.1 m/s instead of 0.3).
+    # The robots are also much bigger (0.34 m wide), so separation and cohesion are chosen together to
+    # keep about 0.55 m between the centres of two neighbours (about 0.2 m of free space between them).
+    # Lab 2: separation 0.12, alignment 1.0, cohesion 0.65
+    weight_separation: 0.025        # c_s, push away from neighbours. Lab 1 default was 0.06
+    weight_alignment: 0.4           # c_a, match neighbours' velocity
+    weight_cohesion: 0.1            # c_c, move to neighbours' centre
+    separation_distance_power: 3.0  # 2.0 = lecture formula (push ~ 1/d), 3.0 = push ~ 1/d^2 (stiffer, chosen)
+
+    # Robot limits (what a real robot could do)
+    # CHANGED: the real herovers may drive at most 0.1 m/s (Lab 3 instructions). Lab 2: 0.3
+    max_speed: 0.1
+    # CHANGED: 0 (Lab 2: 0.15). With a minimum speed a robot that touches another one can not
+    # reverse (the speed is scaled back up in the same direction), and hero_sim stops it, so both
+    # robots stood still for several seconds. With 0, separation can turn the robot around.
+    # Without a goal the robots may now slow down and stop.
+    min_speed: 0.0                  # robots never stop (like birds), except near the goal
+    # CHANGED: gentler, the real robots have inertia and their wheels can slip. Lab 2: 1.0
+    max_acceleration: 0.3           # m/s^2. Lab 1 default was 0.5
+    # CHANGED: smaller, to fit max_speed. Lab 2: 0.15
+    initial_speed: 0.05             # size of the random start velocity
+    random_seed: 42                 # same seed = same run every time
+
+    # Obstacle (wall) avoidance
+    # CHANGED: steer is the active mode (Lab 2 file: field). In the tests on simple_maze_4x4, steer
+    # reached the Finish in about 100 s. field is slower and needs a smaller weight_obstacle (below).
+    obstacle_mode: 'steer'          # steer (steer to avoid)
+    # obstacle_mode: 'field'        # field (force field)
+    # obstacle_mode: 'none'         # no avoidance, only for testing
+    # CHANGED: smaller, because the robots are slower. Lab 2: 1.0 (steer and field)
+    weight_obstacle: 0.3            # strength of the obstacle acceleration (m/s^2) | steer
+    # CHANGED: with field, 0.3 is too strong: the swarm stops at the end of a wall (local minimum)
+    # weight_obstacle: 0.12         # | field
+    # CHANGED: the herovers are slower, 0.6 m is 6 s of driving ahead. Lab 2: 1.2
+    look_ahead: 0.6                 # steer: how far ahead the robot looks (m)
+    # CHANGED: a herover has a radius of 0.17 m, so the tube must be wider than that. Lab 2: 0.15
+    clearance: 0.25                 # steer: half width of the tube in front of the robot (m)
+    # Not changed (0.3 as in Lab 2): a wall closer than 0.3 m to the centre is less than 0.13 m from
+    # the side of a herover. 0.35 was tested too: safe, but the swarm was slower.
+    touch_distance: 0.3             # steer: touch sensor range (m)
+    # CHANGED: the push is strongest 0.3 m from the centre (0.13 m from the robot's side). Lab 2: 0.15
+    field_width: 0.3                # field: distance where the push is strongest (m)
+
+    # How the accelerations are combined
+    combine_mode: 'weighted_sum'    # 'weighted_sum' or 'priority'
+
+    # Navigation to a goal. The goal is given on the topic /goal_pose (the
+    # "2D Goal Pose" button in RViz). Without a goal this part is off.
+    goal_mode: 'path'              # 'straight' (straight line, can get trapped by walls) or 'path' (walking distance around walls)
+    # CHANGED: smaller, because the robots are slower. Lab 2: 1.0
+    weight_goal: 0.4                # how fast a robot changes towards its desired velocity (1/s)
+    # CHANGED: smaller, the arena is only 4 x 4 m and the robots are slower. Lab 2: 1.5
+    slow_radius: 0.8                # slow down inside this distance to the goal (m)
+    # CHANGED: four herovers (0.34 m wide) cannot all be within 0.1 m of the goal. Lab 2: 0.1
+    stop_radius: 0.25               # desired speed is 0 inside this distance (m)
+    # CHANGED: wider than the radius of a herover (0.17 m). Lab 2: 0.2
+    wall_margin: 0.3                # path mode: the route keeps this far from walls (m)
+
+# Where bags and plots are saved. record_bag.launch.py saves bags in
+# <log_folder>/bags and plot_flocking saves plots in <log_folder>/plots
+logging:
+  ros__parameters:
+    # CHANGED: inside this package, because only the package folder is shared between the
+    # laptop and the Docker container. On the laptop it is <this package>/flocking_logs.
+    # Was /home/haadi/University_of_Zagreb/mrs_ws/flocking_logs
+    log_folder: '~/ros2_ws/src/reynolds_flocking_hero/flocking_logs'

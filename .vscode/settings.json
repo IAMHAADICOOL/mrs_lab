@@ -1,0 +1,27 @@
+{
+    // Colours the "CHANGED" comments of the Lab 3 package (src/reynolds_flocking_hero), using
+    // the Todo Tree extension. They are also listed in the Todo Tree panel on the left.
+    // The first 7 tags are Todo Tree's own defaults, CHANGED is added.
+    // Todo Tree (0.0.226) does not find the ripgrep of newer VS Code versions by itself, and then
+    // shows nothing. This is where VS Code keeps it now. If VS Code moves it again, find it with:
+    //     find /usr/share/code -name rg -type f
+    "todo-tree.ripgrep.ripgrep": "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/rg",
+
+    "todo-tree.general.tags":["BUG", "HACK", "FIXME", "TODO", "XXX", "[ ]", "[x]", "CHANGED"],
+
+    // A CHANGED comment can go over several lines: the comment lines right after it are coloured too.
+    "todo-tree.regex.enableMultiLine": true,
+    "todo-tree.regex.regex": "(//|#|<!--|;|/\\*|\"\"\"|^|^[ \\t]*(-|\\d+.))\\s*($TAGS)[^\\n]*(\\n[ \\t]*#[ \\t]*\\S[^\\n]*)*",
+
+    "todo-tree.highlights.customHighlight": {
+        "CHANGED": {
+            "type": "text",
+            "foreground": "#1a1a1a",
+            "background": "#ffb000",
+            "opacity": 60,
+            "iconColour": "#ffb000",
+            "icon": "diff",
+            "gutterIcon": true
+        }
+    }
+}

@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <!-- CHANGED: new package name, so it can live next to the old reynolds_flocking package -->
+  <name>reynolds_flocking_hero</name>
+  <version>1.0.0</version>
+  <!-- CHANGED: Lab 3 runs on hero_sim and the real herovers, not on Stage -->
+  <description>Reynolds flocking rules (separation, alignment, cohesion) with obstacle avoidance and goal navigation for the herover robots (hero_sim and the real robots)</description>
+  <maintainer email="tasneemkauseramu@gmail.com">haadi</maintainer>
+  <license>MIT</license>
+
+  <depend>rclpy</depend>
+  <depend>geometry_msgs</depend>
+  <depend>nav_msgs</depend>
+  <depend>visualization_msgs</depend>
+  <!-- CHANGED: sphero_stage removed (it is not in the Docker container). The number of robots now comes from a hero_sim scenario file -->
+
+  <!-- CHANGED: rviz2 added, flocking.launch.py starts our own RViz window -->
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>python3-matplotlib</exec_depend>
+  <exec_depend>ros2bag</exec_depend>
+  <exec_depend>rosbag2_py</exec_depend>
+  <exec_depend>rosbag2_storage_mcap</exec_depend>
+  <exec_depend>rosidl_runtime_py</exec_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
