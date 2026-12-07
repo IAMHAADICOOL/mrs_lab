@@ -10,7 +10,7 @@
 #   3. combine them into one acceleration
 #   4. update the velocity a little bit:  v = v + a * dt
 #   5. send the velocity to the robot on /robot_X/cmd_vel
-
+from functools import partial
 import math
 import random
 import numpy as np
@@ -19,7 +19,7 @@ from rclpy.executors import ExternalShutdownException
 from rclpy.node import Node
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 
-from geometry_msgs.msg import Twist, Vector3Stamped
+from geometry_msgs.msg import PointStamped, PoseStamped, Twist, Vector3Stamped
 from nav_msgs.msg import OccupancyGrid, Odometry
 
 from reynolds_flocking.reynolds_rules import RobotState
@@ -36,6 +36,7 @@ from reynolds_flocking.obstacle_avoidance import force_field
 from reynolds_flocking.navigation import Navigation
 
 
+
 class FlockingNode(Node):
 
     def __init__(self):
@@ -43,7 +44,7 @@ class FlockingNode(Node):
 
         
         # 1. Read all parameters (values come from config/flocking_params.yaml)
-        self.num_robots = self.declare_parameter('num_robots', 10).value
+        self.num_robots = self.declare_parameter('num_robots', 4).value
         self.control_rate = self.declare_parameter('control_rate', 20.0).value
 
         self.neighbour_radius = self.declare_parameter('neighbour_radius', 1.0).value
@@ -54,25 +55,34 @@ class FlockingNode(Node):
         self.weight_cohesion = self.declare_parameter('weight_cohesion', 0.5).value
         self.separation_distance_power = self.declare_parameter('separation_distance_power', 3.0).value
 
-        self.max_speed = self.declare_parameter('max_speed', 0.3).value
-        self.min_speed = self.declare_parameter('min_speed', 0.15).value
+        # Enforce 0.1 m/s max speed limit for Herover robots
+        raw_max_speed = float(self.declare_parameter('max_speed', 0.1).value)
+        self.max_speed = min(raw_max_speed, 0.1)
+        self.min_speed = min(float(self.declare_parameter('min_speed', 0.02).value), self.max_speed)
         self.max_acceleration = self.declare_parameter('max_acceleration', 0.5).value
-        self.initial_speed = self.declare_parameter('initial_speed', 0.15).value
+        self.initial_speed = min(float(self.declare_parameter('initial_speed', 0.03).value), self.max_speed)
         self.random_seed = self.declare_parameter('random_seed', 42).value
 
+        # self.max_speed = self.declare_parameter('max_speed', 0.3).value
+        # self.min_speed = self.declare_parameter('min_speed', 0.15).value
+        # self.max_acceleration = self.declare_parameter('max_acceleration', 0.5).value
+        # self.initial_speed = self.declare_parameter('initial_speed', 0.15).value
+        # self.random_seed = self.declare_parameter('random_seed', 42).value
+
         self.obstacle_mode = self.declare_parameter('obstacle_mode', 'steer').value
-        self.weight_obstacle = self.declare_parameter('weight_obstacle', 1.0).value
-        self.look_ahead = self.declare_parameter('look_ahead', 0.8).value
-        self.clearance = self.declare_parameter('clearance', 0.15).value
-        self.touch_distance = self.declare_parameter('touch_distance', 0.2).value
-        self.field_width = self.declare_parameter('field_width', 0.25).value
+        self.weight_obstacle = self.declare_parameter('weight_obstacle', 1.5).value
+        self.look_ahead = self.declare_parameter('look_ahead', 0.4).value
+        self.clearance = self.declare_parameter('clearance', 0.2).value
+        self.touch_distance = self.declare_parameter('touch_distance', 0.15).value
+        self.field_width = self.declare_parameter('field_width', 0.15).value
 
         self.combine_mode = self.declare_parameter('combine_mode', 'weighted_sum').value
 
-        self.goal_x = self.declare_parameter('goal_x', 4.0).value
-        self.goal_y = self.declare_parameter('goal_y', 4.0).value
-        self.slowdown_radius = self.declare_parameter('slowdown_radius', 1.5).value
-        self.weight_goal = self.declare_parameter('weight_goal', 0.5).value
+        self.goal_x = self.declare_parameter('goal_x', 1.5).value
+        self.goal_y = self.declare_parameter('goal_y', 1.5).value
+        self.has_goal = False
+        self.slowdown_radius = self.declare_parameter('slowdown_radius', 1.6).value
+        self.weight_goal = self.declare_parameter('weight_goal', 0.3).value
         self.navigation_map = None
         # Time between two control steps, in seconds (dt in v = v + a * dt)
         self.dt = 1.0 / self.control_rate
@@ -100,7 +110,7 @@ class FlockingNode(Node):
         self.total_publishers = []
 
         for robot_id in range(self.num_robots):
-            name = 'robot_' + str(robot_id)
+            name = 'herover_' + str(robot_id + 1)
 
             self.velocity_publishers.append(
                 self.create_publisher(Twist, '/' + name + '/cmd_vel', 10))
@@ -120,7 +130,13 @@ class FlockingNode(Node):
 
             # All robots use the same callback. The callback finds out which
             # robot the message belongs to from msg.header.frame_id.
-            self.create_subscription(Odometry, '/' + name + '/odom', self.odom_callback, 10)
+            self.create_subscription(
+                                    Odometry,
+                                    '/' + name + '/odom',
+                                    partial(self.odom_callback, robot_id=robot_id),
+                                    10,
+                                )
+                                      #self.odom_callback, 10)
         
         self.goal_info_pub = self.create_publisher(
             Vector3Stamped, '/flocking/goal_info', 10)
@@ -128,6 +144,10 @@ class FlockingNode(Node):
             Vector3Stamped, '/flocking/centroid_distance', 10)
         self.centroid_vel_pub = self.create_publisher(
             Vector3Stamped, '/flocking/centroid_velocity', 10)
+
+        self.create_subscription(PointStamped, '/clicked_point', self.clicked_point_callback, 10)
+        self.create_subscription(PoseStamped, '/goal_pose', self.goal_pose_callback, 10)
+
         # The map server sends the map only once, and keeps it for late
         # subscribers ("transient local"). Our subscriber must ask for that too.
         # the following QoS settings are required after checking the 
@@ -141,18 +161,38 @@ class FlockingNode(Node):
         self.create_timer(self.dt, self.control_step)
 
         self.get_logger().info(
-            'Flocking started for ' + str(self.num_robots) + ' robots, '
+            'Flocking started for ' + str(self.num_robots) + ' Herover robots, '
+            + 'max_speed=' + str(self.max_speed) + ' m/s, '
             + 'radius=' + str(self.neighbour_radius) + ' m, '
             + 'FOV=' + str(self.fov_degrees) + ' deg, '
             + 'obstacle_mode=' + self.obstacle_mode + ', '
             + 'combine_mode=' + self.combine_mode)
 
+    def _set_new_goal(self, x, y):
+        self.goal_x = float(x)
+        self.goal_y = float(y)
+        self.has_goal = True
+        if self.last_map_msg is not None:
+            self.navigation_map = Navigation(self.last_map_msg, self.goal_x, self.goal_y)
+        self.get_logger().info(f'New goal set from RViz: ({self.goal_x:.2f}, {self.goal_y:.2f})')
+    
+    def clicked_point_callback(self, msg):
+        if msg.header.frame_id and msg.header.frame_id != 'world':
+            self.get_logger().warn(f'Clicked point frame_id is {msg.header.frame_id}, expected world')
+        self._set_new_goal(msg.point.x, msg.point.y)
+
+    def goal_pose_callback(self, msg):
+        if msg.header.frame_id and msg.header.frame_id != 'world':
+            self.get_logger().warn(f'Goal pose frame_id is {msg.header.frame_id}, expected world')
+        self._set_new_goal(msg.pose.position.x, msg.pose.position.y)
     # Callbacks: store incoming data
-    def odom_callback(self, msg):
+    def odom_callback(self, msg, robot_id):
         """Save the position and velocity of one robot.
         frame_id looks like 'robot_3/odom' -> this message is for robot 3."""
-        robot_name = msg.header.frame_id.split('/')[0]
-        robot_id = int(robot_name.replace('robot_', ''))
+        #robot_name = msg.header.frame_id.split('/')[0]
+        #robot_id = int(robot_name.replace('robot_', ''))
+
+        self.get_logger().info(f'Got odom for robot_id={robot_id}', throttle_duration_sec=2.0)
         if robot_id >= self.num_robots:
             return
         robot = self.robots[robot_id]
@@ -194,6 +234,8 @@ class FlockingNode(Node):
         self.get_logger().info(
             'Map received: ' + str(msg.info.width) + ' x ' + str(msg.info.height)
             + ' cells, ' + str(msg.info.resolution) + ' m per cell')
+        self.last_map_msg = msg
+
 
     # The main loop
     def control_step(self):
@@ -294,7 +336,7 @@ class FlockingNode(Node):
 
         # 3.5: goal attraction (navigation)
 
-        if self.navigation_map is not None:
+        if self.has_goal and self.navigation_map is not None:
             goal_x, goal_y = self.navigation_map.goal_attraction(
                 robot, self.slowdown_radius, self.weight_goal, self.max_speed)
         else:

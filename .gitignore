@@ -2,3 +2,10 @@ flocking_logs/
 attraction_field.png
 log/
 build/
+__pycache__/
+*.py[cod]
+*.bag
+*.db3
+*.mcap
+.vscode/
+.idea/

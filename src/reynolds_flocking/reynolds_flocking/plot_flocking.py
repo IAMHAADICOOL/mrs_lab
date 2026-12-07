@@ -137,9 +137,11 @@ def read_bag(bag_folder):
 
         # A topic name looks like /robot_3/cmd_vel or /robot_3/flocking/alignment.
         parts = topic_name.split('/')
-        if len(parts) < 3 or not parts[1].startswith('robot_'):
+        if len(parts) < 3 or not parts[1].startswith('herover_'):
             continue
-        robot_id = int(parts[1].replace('robot_', ''))
+        robot_id = int(parts[1].replace('herover_', '')) - 1
+        if robot_id < 0:
+            continue
         if robot_id not in robots:
             robots[robot_id] = create_empty_robot()
         robot = robots[robot_id]
