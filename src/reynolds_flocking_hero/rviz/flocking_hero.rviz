@@ -1,6 +1,7 @@
 # CHANGED: new file. RViz settings of Lab 2 (sphero_stage/launch/sphero_sim.rviz), changed for
 # hero_sim: fixed frame 'world' (was 'map'), paths of herover_1 ... herover_6 (was robot_0 ...
 # robot_9), the herover models of hero_sim instead of the Sphero models, and a 4 x 4 m view.
+# CHANGED: new display "Field of view" (/flocking/fov_markers): the neighbourhood of every robot.
 Panels:
 - Class: rviz_common/Displays
   Help Height: 78
@@ -131,6 +132,18 @@ Visualization Manager:
       History Policy: Keep Last
       Reliability Policy: Reliable
       Value: /flocking/goal_markers
+    Value: true
+  - Class: rviz_default_plugins/MarkerArray
+    Enabled: true
+    Name: Field of view
+    Namespaces: {}
+    Topic:
+      Depth: 1
+      Durability Policy: Volatile
+      Filter size: 10
+      History Policy: Keep Last
+      Reliability Policy: Reliable
+      Value: /flocking/fov_markers
     Value: true
   - Alpha: 1
     Buffer Length: 1

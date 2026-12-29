@@ -22,9 +22,10 @@ from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy
 # CHANGED: needed in main(), so the robots can still be stopped after Ctrl+C
 from rclpy.signals import SignalHandlerOptions
 
-from geometry_msgs.msg import PoseStamped, Twist, Vector3Stamped
+# CHANGED: Point and Marker are needed to draw the field of view of every robot
+from geometry_msgs.msg import Point, PoseStamped, Twist, Vector3Stamped
 from nav_msgs.msg import OccupancyGrid, Odometry, Path
-from visualization_msgs.msg import MarkerArray
+from visualization_msgs.msg import Marker, MarkerArray
 
 # CHANGED: the Python folder of this package is now reynolds_flocking_hero
 from reynolds_flocking_hero.reynolds_rules import RobotState, find_neighbours, separation_rule, alignment_rule, cohesion_rule, vector_length, limit_vector
@@ -151,6 +152,8 @@ class FlockingNode(Node):
         self.route_publisher = self.create_publisher(Path, '/flocking/route', 1)
         self.marker_publisher = self.create_publisher(MarkerArray, '/flocking/goal_markers', 1)
         self.create_timer(0.5, self.publish_visuals)
+        # CHANGED: the field of view of every robot for RViz, sent every control step
+        self.fov_publisher = self.create_publisher(MarkerArray, '/flocking/fov_markers', 1)
 
         # Timer: call control_step() 'control_rate' times per second
         self.create_timer(self.dt, self.control_step)
@@ -293,6 +296,9 @@ class FlockingNode(Node):
             self.update_heading(robot)
             self.send_velocity(robot)
             self.publish_accelerations(robot_id, result)
+
+        # CHANGED: draw the field of view with the new headings
+        self.publish_fov_markers()
 
     def compute_robot(self, robot):
         """All the flocking math for one robot. Returns a dictionary with
@@ -453,6 +459,89 @@ class FlockingNode(Node):
         speed = vector_length(robot.command_vx, robot.command_vy)
         if speed > 0.01:
             robot.heading = math.atan2(robot.command_vy, robot.command_vx)
+
+    def publish_fov_markers(self):
+        """CHANGED: new. Draws the neighbourhood of every robot in RViz: a sector of a circle
+        with radius neighbour_radius and angle fov_degrees, centred on the robot's heading.
+        The robots inside it are the neighbours. With fov_degrees 360 it is a full circle."""
+        now = self.get_clock().now().to_msg()
+        markers = MarkerArray()
+
+        for robot in self.robots:
+            centre = Point()
+            centre.x = robot.x
+            centre.y = robot.y
+            centre.z = 0.01   # just above the map, so the map does not hide it
+            arc_points = self.fov_arc_points(robot, centre.z)
+
+            # Filled sector, see-through: one thin triangle
+            # (centre, point on the arc, next point on the arc) for every piece of the arc
+            fill = Marker()
+            fill.header.frame_id = 'world'
+            fill.header.stamp = now
+            fill.ns = 'fov_fill'
+            fill.id = robot.robot_id
+            fill.type = Marker.TRIANGLE_LIST
+            fill.action = Marker.ADD
+            fill.pose.orientation.w = 1.0
+            fill.scale.x = 1.0
+            fill.scale.y = 1.0
+            fill.scale.z = 1.0
+            fill.color.r = 0.3
+            fill.color.g = 0.7
+            fill.color.b = 1.0
+            fill.color.a = 0.12
+            for index in range(len(arc_points) - 1):
+                fill.points.append(centre)
+                fill.points.append(arc_points[index])
+                fill.points.append(arc_points[index + 1])
+
+            # Border line: from the centre along the arc and back to the centre.
+            # For a full circle only the arc is drawn.
+            border = Marker()
+            border.header.frame_id = 'world'
+            border.header.stamp = now
+            border.ns = 'fov_border'
+            border.id = robot.robot_id
+            border.type = Marker.LINE_STRIP
+            border.action = Marker.ADD
+            border.pose.orientation.w = 1.0
+            border.scale.x = 0.015   # line width (m)
+            border.color.r = 0.3
+            border.color.g = 0.7
+            border.color.b = 1.0
+            border.color.a = 0.8
+            full_circle = self.fov_degrees >= 360.0
+            if not full_circle:
+                border.points.append(centre)
+            for point in arc_points:
+                border.points.append(point)
+            if not full_circle:
+                border.points.append(centre)
+
+            markers.markers.append(fill)
+            markers.markers.append(border)
+
+        self.fov_publisher.publish(markers)
+
+    def fov_arc_points(self, robot, height):
+        """CHANGED: new. Points on the arc of the field of view, from the right edge
+        (heading - half the angle) to the left edge (heading + half the angle)."""
+        fov_degrees = min(self.fov_degrees, 360.0)
+        half_fov = math.radians(fov_degrees) / 2.0
+        start_angle = robot.heading - half_fov
+        number_of_pieces = 64
+        piece_angle = 2.0 * half_fov / number_of_pieces
+
+        points = []
+        for count in range(number_of_pieces + 1):
+            angle = start_angle + count * piece_angle
+            point = Point()
+            point.x = robot.x + self.neighbour_radius * math.cos(angle)
+            point.y = robot.y + self.neighbour_radius * math.sin(angle)
+            point.z = height
+            points.append(point)
+        return points
 
     def give_random_start_velocities(self):
         """Every robot starts with a small velocity in a random direction.
