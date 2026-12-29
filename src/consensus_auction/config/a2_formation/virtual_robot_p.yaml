@@ -1,0 +1,22 @@
+# Assignment 2, the virtual robot as a proportional controller (formulas 2 and 3 of the lab sheet).
+#
+# The virtual robot stays at (0, 0), and every robot hears only the virtual robot. Then the
+# consensus becomes   dx_i/dt = xi_i - x_i :  every robot drives to its offset.
+# So the offset is the goal of the robot in the world. Change the offsets to try other goals.
+
+assignment: a2_formation
+
+simulation:
+  map: empty_4x4
+  random_start: {seed: 165, area: 1.5, min_distance: 0.6}
+
+virtual_robot:
+  waypoints: [[0.0, 0.0]]   # only one point: it stays there
+
+robots:
+  herover_1: {hears: [virtual], offset: [1.0, 0.5]}
+  herover_2: {hears: [virtual], offset: [-1.2, -1.0]}
+  herover_3: {hears: [virtual], offset: [0.0, 1.4]}
+  herover_4: {hears: [virtual], offset: [1.3, -1.2]}
+
+run_time: 60                # s, the run stops by itself. 0 = until Ctrl+C

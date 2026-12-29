@@ -1,0 +1,7 @@
+# The same mission, but the auctioneer tells the robots when a task may start (tip 10b).
+# In mission.yaml the robots inform each other (tip 10a).
+
+based_on: a3_given_mission/mission.yaml
+
+mission:
+  start_permission: auctioneer

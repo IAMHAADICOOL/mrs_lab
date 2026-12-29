@@ -1,0 +1,15 @@
+# The path of the Crazyflie leader, for the script waypoint_leader.py of the course.
+#
+# It is smaller and slower than the path of the course (1.5 m, 0.1 m/s). The formation around the
+# leader must not touch the walls (they are at 2 m), and the robots must be able to catch up.
+velocity: 0.05         # m/s
+height: 0.5            # m, above the robots
+takeoff_duration: 2.0  # s
+land_duration: 3.0     # s
+yaw: 0.0               # deg
+points:                # [x, y] in the world frame [m]
+  - [-0.7, -0.7]
+  - [ 0.7, -0.7]
+  - [ 0.7,  0.7]
+  - [-0.7,  0.7]
+  - [-0.7, -0.7]

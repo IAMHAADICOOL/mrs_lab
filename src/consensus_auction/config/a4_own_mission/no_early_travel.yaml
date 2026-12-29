@@ -1,0 +1,7 @@
+# The same mission, but a robot waits at its old place until the predecessors of its next task are
+# finished. In mission.yaml it already drives there while the others are still working.
+
+based_on: a4_own_mission/mission.yaml
+
+auction:
+  early_travel: false

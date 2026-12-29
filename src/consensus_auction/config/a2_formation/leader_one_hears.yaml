@@ -1,0 +1,28 @@
+# Assignment 2, following the Crazyflie. Only herover_1 hears the leader.
+#
+# Topology: the directed ring of assignment 1, and only herover_1 also hears the Crazyflie.
+# The others only follow the robot in front of them in the ring.
+# Compare it with leader_all_hear.yaml: only the lines "hears" are different.
+
+assignment: a2_formation
+
+simulation:
+  map: empty_4x4
+  random_start: {seed: 165, area: 1.5, min_distance: 0.6}
+
+formation:
+  shape: square             # line_horizontal, line_vertical, square, triangle, v_shape
+  size: 0.9                 # m, length of one side. Keep the places more than 0.5 m apart
+
+leader:
+  path_file: leader/square_path.yaml   # the way and the speed of the Crazyflie
+  start: [-0.7, -0.7]       # where it stands in the simulator: the first point of its path
+  wait_time: 8              # s, how long it waits at every point
+
+robots:
+  herover_1: {hears: [herover_4, leader]}
+  herover_2: {hears: [herover_1]}
+  herover_3: {hears: [herover_2]}
+  herover_4: {hears: [herover_3]}
+
+run_time: 195               # s, a little longer than the flight, so that the Crazyflie can land

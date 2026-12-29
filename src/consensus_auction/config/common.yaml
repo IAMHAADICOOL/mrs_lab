@@ -1,0 +1,51 @@
+# Settings that are the same for every experiment.
+#
+# An experiment file (for example a1_rendezvous/ring.yaml) can change any of them:
+# write the same section and only the values that are different.
+
+controller:
+  control_rate: 20.0          # control steps per second
+  consensus_gain: 1.0         # multiplies the consensus formula (1.0 = the formula of the lab sheet)
+  max_speed: 0.1              # m/s, the limit of the herovers in Lab 3
+  max_acceleration: 0.3       # m/s^2, the velocity never jumps (the real wheels would slip)
+
+  # Separation, to prevent collisions. It uses all robots that are close, also the ones
+  # that are not connected in the topology. Two herovers touch at 0.34 m.
+  separation_radius: 0.5      # m, robots further away than this do not push
+  weight_separation: 0.06     # strength of the push
+  # From assignment 2 on: how much of the push goes sideways (lecture 4, slide 11). Two robots
+  # that meet head-on then drive around each other. 0.0 = off: they block each other. The
+  # lecture has 0.5, but with 0.5 the robots sometimes kept circling around each other.
+  separation_sideways: 0.25
+
+  # A robot that is next to another robot stops when its velocity is smaller than this.
+  # Without it the group never rests: the push of the separation works both ways, but a
+  # robot that is heard does not always hear back. The ring would keep circling and the
+  # star would slowly drift away. 0.0 = off
+  rest_speed: 0.02            # m/s
+
+# From assignment 3 on: how the bidders plan. They calculate with controller: max_speed
+auction:
+  insertion: best             # best = try a new task at all positions of the schedule
+                              # append = only put it at the end
+  early_travel: true          # true = already drive to the next task while its predecessors are not
+                              # finished, and wait there. false = wait first, then drive
+
+# From assignment 3 on: how the robots execute the plan
+mission:
+  drive: true                 # false = only the auction, the robots stay where they are (tip 8)
+  start_permission: robots    # robots = they inform each other (tip 10a)
+                              # auctioneer = the auctioneer says when a task may start (tip 10b)
+  arrive_distance: 0.05       # m, a robot has arrived when it is closer than this to its place
+
+# Tip 4: false = do not publish the extra topics for RViz and the plots (saves computing time)
+publish_debug_topics: true
+
+# Used instead of the values above for the real herovers (when use_sim:=true is left out)
+real_robots:
+  controller:
+    max_acceleration: 0.2
+
+# Bags and plots are saved in this folder of the container. start_container.sh copies
+# them to the laptop: src/consensus_auction/results
+results_folder: '~/lab4_results'

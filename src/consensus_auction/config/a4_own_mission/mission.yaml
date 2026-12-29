@@ -1,0 +1,40 @@
+# Assignment 4, our own mission: put a warehouse in order again after a storm.
+# 13 tasks, 4 of them for more than one robot. Everything fits into the 4x4 m arena, so it can also
+# be done with the real herovers.
+#
+# What the words mean is written in a3_given_mission/mission.yaml.
+
+assignment: a3_auction       # the auction and the controllers of assignment 3
+
+simulation:
+  map: empty_4x4
+
+robots:
+  # Only the simulator uses these start positions. Put the real robots at the same places, then the
+  # plan is the same. (The bidders always use the measured positions.)
+  herover_1: {start: [-1.2, -1.5]}
+  herover_2: {start: [-0.4, -1.5]}
+  herover_3: {start: [0.4, -1.5]}
+  herover_4: {start: [1.2, -1.5]}
+
+tasks:
+  # Layer 1: look at the damage
+  T1: {location: [-0.3, 0.5], duration: 10}
+  T2: {location: [-0.9, -0.6], duration: 10}
+  T3: {location: [1.4, -0.4], duration: 10}
+  T4: {location: [0.5, 0.0], duration: 5}
+  T5: {location: [1.0, 1.1], duration: 5}
+  # Layer 2: put up two fallen shelves, two robots for each one
+  T6: {location: [0.9, -1.2], duration: 15, robots: 2, formation: line_horizontal, size: 0.8, after: [T1, T2]}
+  T7: {location: [-1.5, -0.7], duration: 15, robots: 2, formation: line_vertical, size: 0.8, after: [T3, T4, T5]}
+  # Layer 3: check the places again
+  T8: {location: [0.0, -0.6], duration: 10, after: [T6]}
+  T9: {location: [-0.6, 1.2], duration: 20, after: [T6, T7]}
+  T10: {location: [0.2, 0.5], duration: 5, after: [T7]}
+  # Layer 4: close off a dangerous corner with three robots, and one last check
+  T11: {location: [1.0, -1.1], duration: 20, robots: 3, formation: triangle, size: 0.9, after: [T8, T9]}
+  T12: {location: [0.0, 1.5], duration: 5, after: [T10]}
+  # Layer 5: lift a heavy box, all four robots
+  T13: {location: [-0.3, 0.2], duration: 20, robots: 4, formation: square, size: 0.9, after: [T11, T12]}
+
+run_time: 400          # s, only for safety. The run stops by itself when the mission is finished

@@ -1,0 +1,27 @@
+# Assignment 2, formation. A triangle, robot 4 stands in the middle of the lowest side.
+#
+# Topology: the directed ring of assignment 1, and every robot also hears the virtual robot.
+# The virtual robot is the centre of the formation.
+
+assignment: a2_formation
+
+simulation:
+  map: empty_4x4
+  random_start: {seed: 165, area: 1.5, min_distance: 0.6}
+
+formation:
+  shape: triangle        # line_horizontal, line_vertical, square, triangle, v_shape
+  size: 1.2            # m, length of one side. Keep the places more than 0.5 m apart
+
+virtual_robot:
+  waypoints: [[-0.8, 0.5], [0.8, -0.5]]   # from the first to the last point
+  speed: 0.05               # m/s. Slower than the robots (0.1), so that they can follow
+  start_delay: 45           # s, time to make the formation
+
+robots:
+  herover_1: {hears: [herover_4, virtual]}
+  herover_2: {hears: [herover_1, virtual]}
+  herover_3: {hears: [herover_2, virtual]}
+  herover_4: {hears: [herover_3, virtual]}
+
+run_time: 95               # s, the run stops by itself. 0 = until Ctrl+C

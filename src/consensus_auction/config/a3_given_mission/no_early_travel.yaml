@@ -1,0 +1,7 @@
+# The same mission, but a robot only starts to drive when all predecessors of its next task are
+# finished. Compare the makespan with mission.yaml.
+
+based_on: a3_given_mission/mission.yaml
+
+auction:
+  early_travel: false

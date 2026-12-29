@@ -1,0 +1,39 @@
+# Assignment 3, the mission of the lab sheet (Table 1).
+#
+# One task:
+#   location    where the work is. For an MR task the centre of the formation
+#   duration    how long the work takes (s)
+#   after       tasks that must be finished before this one starts
+# Only for MR tasks (more than one robot):
+#   robots      how many robots
+#   formation   line_horizontal, line_vertical, square, triangle, v_shape
+#   size        size of the formation (m), the same as in assignment 2
+
+assignment: a3_auction
+
+simulation:
+  map: null            # the mission is bigger than the 4x4 map (tip 11)
+rviz_file: lab4_mission.rviz
+
+robots:
+  herover_1: {start: [0.5, 0.5]}
+  herover_2: {start: [0.5, 0.0]}
+  herover_3: {start: [1.0, 0.5]}
+  herover_4: {start: [1.0, 0.0]}
+
+tasks:
+  # Look at the damage
+  T1: {location: [1.0, 4.0], duration: 5}
+  T2: {location: [3.0, 3.0], duration: 5}
+  T3: {location: [4.0, 4.5], duration: 5}
+  T4: {location: [0.5, 2.5], duration: 5}
+  T5: {location: [4.5, 1.0], duration: 5}
+  T6: {location: [1.5, 1.0], duration: 5}
+  # Clear out the debris together
+  T7: {location: [2.0, 3.5], duration: 15, robots: 2, formation: line_horizontal, size: 0.8, after: [T1, T2]}
+  T8: {location: [4.0, 2.5], duration: 15, robots: 2, formation: line_vertical, size: 0.8, after: [T3, T5]}
+  T9: {location: [2.5, 2.0], duration: 20, robots: 3, formation: triangle, size: 0.9, after: [T7, T8]}
+  # Look again
+  T10: {location: [3.0, 0.5], duration: 5, after: [T6, T8]}
+
+run_time: 300          # s, only for safety. The run stops by itself when the mission is finished

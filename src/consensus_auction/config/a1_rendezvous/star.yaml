@@ -1,0 +1,29 @@
+# Assignment 1, rendezvous. Topology: star, herover_1 is the centre and hears nobody
+#
+# herover_1 is a stubborn robot (a leader). The others drive to it, so the meeting
+# point is the start position of herover_1.
+#
+# "hears" is one row of the adjacency matrix: a_ij = 1 for every robot j in the list.
+
+simulation:
+  map: empty_4x4
+  random_start:             # the same seed = the same start positions in all topologies
+    seed: 165
+    area: 1.5               # m, x and y are between -area and +area
+    min_distance: 0.6       # m, between two robots
+  # Or fixed start positions: delete random_start and write for every robot, for example
+  #   herover_1: {start: [-1.0, 0.5], hears: [herover_4]}
+
+robots:
+  herover_1: {hears: []}
+  herover_2: {hears: [herover_1]}
+  herover_3: {hears: [herover_1]}
+  herover_4: {hears: [herover_1]}
+
+controller:
+  # With this small gain the speed limit (0.1 m/s) is almost never reached. The meeting
+  # point of the theory is only correct without the speed limit. Try 1.0: the robots always
+  # drive at full speed, meet at another point, and then may keep moving as a group.
+  consensus_gain: 0.04
+
+run_time: 60                # s, the run stops by itself. 0 = until Ctrl+C

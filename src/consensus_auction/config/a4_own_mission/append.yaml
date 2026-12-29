@@ -1,0 +1,7 @@
+# The same mission, but a bidder only puts a new task at the end of its schedule. In mission.yaml it
+# tries all positions. Compare the makespans.
+
+based_on: a4_own_mission/mission.yaml
+
+auction:
+  insertion: append
