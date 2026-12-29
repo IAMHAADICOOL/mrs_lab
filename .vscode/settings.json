@@ -7,7 +7,7 @@
     //     find /usr/share/code -name rg -type f
     "todo-tree.ripgrep.ripgrep": "/usr/share/code/resources/app/node_modules.asar.unpacked/@vscode/ripgrep-universal/bin/linux-x64/rg",
 
-    "todo-tree.general.tags":["BUG", "HACK", "FIXME", "TODO", "XXX", "[ ]", "[x]", "CHANGED"],
+    "todo-tree.general.tags":["BUG", "HACK", "FIXME", "TODO", "XXX", "[ ]", "[x]", "CHANGED", "CHANGED A4"],
 
     // A CHANGED comment can go over several lines: the comment lines right after it are coloured too.
     "todo-tree.regex.enableMultiLine": true,
@@ -20,6 +20,16 @@
             "background": "#ffb000",
             "opacity": 60,
             "iconColour": "#ffb000",
+            "icon": "diff",
+            "gutterIcon": true
+        },
+        // What Assignment 4 changed in the code of Assignment 3 (src/consensus_auction)
+        "CHANGED A4": {
+            "type": "text",
+            "foreground": "#1a1a1a",
+            "background": "#4fc3f7",
+            "opacity": 60,
+            "iconColour": "#4fc3f7",
             "icon": "diff",
             "gutterIcon": true
         }
