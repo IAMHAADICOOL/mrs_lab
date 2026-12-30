@@ -568,6 +568,8 @@ cd src/consensus_auction
 ros2 launch consensus_auction sim.launch.py experiment:=a1_rendezvous/ring.yaml
 ```
 
+The window of the simulator opens, as in Lab 3. It only shows the robots, their names and the map. Add `rviz:=false` if you don't want this window.
+
 Don't use hero_sim's `start.sh` from Lab 3 here: it also starts the Crazyflie, always.
 
 **2. Terminal 2: start the robots, the recording and RViz.** Use the same experiment file as in step 1:
@@ -576,6 +578,8 @@ Don't use hero_sim's `start.sh` from Lab 3 here: it also starts the Crazyflie, a
 docker exec -it mrs_hero_container bash
 ros2 launch consensus_auction run.launch.py experiment:=a1_rendezvous/ring.yaml bag_name:=my_ring use_sim:=true
 ```
+
+Our own RViz window opens, with all the drawings: paths, arrows, goals and tasks. It looks at the same world from another angle than the simulator window. One grid square is 1 m in both.
 
 - `bag_name` is the name of the run. If you use the same name again, the old run is replaced.
 - `use_sim:=true` is needed for the simulator. Without it, the settings of the real robots are used.

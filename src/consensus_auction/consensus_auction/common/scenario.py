@@ -42,7 +42,8 @@ def get_start_positions(experiment):
     return positions
 
 
-def make_scenario(experiment):
+def make_scenario(experiment, open_window):
+    """open_window: True = the simulator opens its own window (hero_sim's RViz), as in Lab 3."""
     positions = get_start_positions(experiment)
 
     ground_robots = []
@@ -69,7 +70,7 @@ def make_scenario(experiment):
             'map': experiment['simulation']['map'],
             'wall_height': 0.1,
             'collision': True,
-            'rviz': False,       # we open our own RViz window
+            'rviz': open_window,
         },
     }
     return scenario

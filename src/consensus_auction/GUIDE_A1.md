@@ -50,6 +50,8 @@ You are now in the container. Start the simulator there:
 ros2 launch consensus_auction sim.launch.py experiment:=a1_rendezvous/ring.yaml
 ```
 
+The window of the simulator opens, as in Lab 3. It only shows the robots, their names and the map.
+
 **Terminal 2: our robots' controllers and RViz**
 
 ```bash
@@ -57,6 +59,7 @@ docker exec -it mrs_hero_container bash
 ros2 launch consensus_auction run.launch.py experiment:=a1_rendezvous/ring.yaml bag_name:=my_ring use_sim:=true
 ```
 
+A second window opens: our RViz, with all the drawings.
 The robots drive for 60 seconds and then the program in terminal 2 stops by itself.
 Now make the plots in terminal 2:
 
@@ -72,7 +75,7 @@ all results to `src/consensus_auction/results/` on the laptop. To copy them with
 another file name: `full.yaml`, `star.yaml`, `unbalanced.yaml` or `no_spanning_tree.yaml`.
 Always restart the simulator too. Otherwise the robots begin where the last run ended.
 
-### What you see in RViz
+### What you see in our RViz (terminal 2)
 
 | Drawing | Meaning |
 |---|---|
@@ -83,6 +86,11 @@ Always restart the simulator too. Otherwise the robots begin where the last run 
 
 The map fills the window. The Displays panel, where you can switch drawings on and off, is folded away.
 To open it, click the small arrow at the left edge of the window. Zoom with the mouse wheel.
+
+**The two windows look different in size, but they show the same world.** Only the camera is different: the
+simulator window looks at the floor from the side, and our RViz looks almost from above. One square of the
+grid is 1 m in both windows. If you don't want the window of the simulator, add `rviz:=false` to the command
+in terminal 1.
 
 ### Options of `run.launch.py`
 
@@ -574,8 +582,10 @@ It only watches. Without this node the robots drive exactly the same.
 [Open the file](launch/sim.launch.py)
 
 It writes the scenario file to `/tmp/lab4/`, and starts three things: hero_sim's own launch file, the map,
-and the pictures of the robots. hero_sim's own RViz stays closed (`'rviz': False` in `scenario.py`), so
-there is only one RViz window.
+and the pictures of the robots. The option `rviz` decides if the simulator opens its own window. It is
+written into the scenario (`'rviz': open_window` in `scenario.py`). With the window, hero_sim starts the
+pictures of the robots itself. Without it (`rviz:=false`), this launch file starts them, because our RViz
+needs them too.
 
 ### 7.10 `launch/run.launch.py`: starting our nodes
 
@@ -658,7 +668,7 @@ special for that experiment. **If a value is in both, the experiment file wins.*
 | `simulation: random_start: area` | x and y are between -area and +area |
 | `simulation: random_start: min_distance` | smallest distance between two robots at the start |
 | `robots: herover_X: hears` | the topology: the robots that herover_X hears |
-| `robots: herover_X: start` | a fixed start position. Only used if you delete `random_start` |
+| `robots: herover_X: start` | a fixed start position `[x, y]`. Only used if you put a `#` in front of the line `random_start` |
 | `controller: ...` | any controller setting that should be different from `common.yaml` |
 | `run_time` | seconds until the run stops |
 
@@ -684,7 +694,8 @@ special for that experiment. **If a value is in both, the experiment file wins.*
 Copy a file, for example to `config/a1_rendezvous/my_test.yaml`, change it, and
 [upload again](#after-changing-something).
 
-1. **Other start positions:** change `seed`.
+1. **Other start positions:** change `seed`. Or put a `#` in front of the line `random_start` and write your own
+   positions in `start` of every robot.
 2. **A chain:** R1 hears nobody, R2 hears R1, R3 hears R2, R4 hears R3. Where will they meet? Think first, then look at the
    weights in the plot.
 3. **A high gain:** `consensus_gain: 1.0` in the ring. In our test the group missed the centroid by 0.29 m and kept driving

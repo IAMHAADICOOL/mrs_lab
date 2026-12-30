@@ -7,6 +7,14 @@ assignment: a2_formation
 
 simulation:
   map: empty_4x4
+  # Where the robots start in the simulator. There are two ways:
+  #   1. Random (used now). The same seed always gives the same positions.
+  #      area: x and y are between -area and +area (m). min_distance: between two robots (m).
+  #   2. Fixed positions: put a # in front of the line random_start. Then every robot starts at
+  #      its own start: [x, y] (m) in the list "robots" below. Change the numbers there.
+  #      Stay between -1.7 and 1.7 (walls), and keep the robots at least 0.6 m apart.
+  # As long as random_start is there, the "start" of the robots is not used.
+  # Afterwards: ./start_container.sh upload, and start the simulator again.
   random_start: {seed: 165, area: 1.5, min_distance: 0.6}
 
 formation:
@@ -19,9 +27,9 @@ virtual_robot:
   start_delay: 45           # s, time to make the formation
 
 robots:
-  herover_1: {hears: [herover_4, virtual]}
-  herover_2: {hears: [herover_1, virtual]}
-  herover_3: {hears: [herover_2, virtual]}
-  herover_4: {hears: [herover_3, virtual]}
+  herover_1: {start: [-1.2, 1.2], hears: [herover_4, virtual]}
+  herover_2: {start: [1.2, 1.2], hears: [herover_1, virtual]}
+  herover_3: {start: [1.2, -1.2], hears: [herover_2, virtual]}
+  herover_4: {start: [-1.2, -1.2], hears: [herover_3, virtual]}
 
 run_time: 95               # s, the run stops by itself. 0 = until Ctrl+C
