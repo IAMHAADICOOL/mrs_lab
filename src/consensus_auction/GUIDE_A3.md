@@ -75,7 +75,8 @@ ros2 run consensus_auction plot_mission --bag_name my_mission
 | small disc with T1, T2, ... | a task: **white** = not started, **red** = a robot is working on it, **gray** with `done` = finished |
 | text above a robot | its task and its state, for example `T7:READY` |
 | coloured ring | the place where the robot of this colour is driving to |
-| white arrow from A to B | B hears A. Only the robots of one formation hear each other |
+| white arrow from a task to a robot | the robot hears the virtual robot, which stands at its task. The arrow disappears when the robot is closer than 0.34 m |
+| white arrow from robot A to robot B | B hears A. Only the robots of one formation hear each other |
 
 ---
 
@@ -627,7 +628,7 @@ Assignments 1 and 2 work as before. The new parts are only used if the config fi
 | File | What is new |
 |---|---|
 | `common/config.py` | `based_on`: an experiment file can take everything from another one, and change only a few values |
-| `common/visualizer_node.py` | draws the tasks, the state of every robot and its place, if the config file has `tasks` |
+| `common/visualizer_node.py` | draws the tasks, the state of every robot, its place and the arrow from its virtual robot, if the config file has `tasks` |
 | `launch/run.launch.py` | starts the auctioneer, the bidders and the new controller. Stops everything when the auctioneer stops. Records the new topics |
 | `plotting/draw_graphs.py` | `draw_task_graph` |
 | `config/common.yaml` | the sections `auction` and `mission` |

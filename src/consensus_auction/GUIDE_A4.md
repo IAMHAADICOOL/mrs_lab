@@ -60,6 +60,7 @@ ros2 run consensus_auction plot_mission --bag_name my_a4
 ![RViz](guide_images/a4_rviz.png)
 
 Here, herover_1 and herover_2 work on T7. herover_4 waits at its place in T6, and herover_3 is still driving to its place (the empty green ring).
+The two arrows at herover_3 mean: it hears the virtual robot at T6, and herover_4, which has already arrived.
 What the colours mean is in [GUIDE_A3.md](GUIDE_A3.md#what-you-see-in-rviz).
 
 ---

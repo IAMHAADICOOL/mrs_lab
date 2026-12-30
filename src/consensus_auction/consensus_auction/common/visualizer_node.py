@@ -4,8 +4,8 @@
 #   - a cross at the meeting point from the theory (assignment 1)
 #   - the virtual robot or the Crazyflie leader, and a ring at the place of every robot in
 #     the formation (assignment 2)
-#   - the tasks of a mission, what every robot is doing, and a ring at the place it drives to
-#     (assignment 3)
+#   - the tasks of a mission, what every robot is doing, a ring at the place it drives to, and
+#     an arrow from its virtual robot, which stands at the task (assignment 3)
 #
 # It only looks at the robots. Without this node they drive exactly the same.
 
@@ -77,10 +77,14 @@ class VisualizerNode(Node):
         self.has_mission = 'tasks' in self.experiment
         self.statuses = {}    # name -> its last TaskStatus
         self.places = {}      # name -> (x, y), or None without a task
+        # In a mission every robot has its own virtual robot, which stands at its task.
+        # name -> RobotState, or None without a task
+        self.virtual_robots = {}
         if self.has_mission:
             self.create_subscription(TaskStatus, '/mission/status', self.status_callback, 50)
             for name in self.robots:
                 self.places[name] = None
+                self.virtual_robots[name] = None
                 self.create_subscription(FormationCommand, '/' + name + '/formation_command',
                                          self.make_command_callback(name), 10)
 
@@ -121,8 +125,13 @@ class VisualizerNode(Node):
         def command_callback(message):
             if message.active:
                 self.places[name] = (message.virtual_x + message.offset_x, message.virtual_y + message.offset_y)
+                virtual_robot = RobotState('virtual')
+                virtual_robot.x = message.virtual_x
+                virtual_robot.y = message.virtual_y
+                self.virtual_robots[name] = virtual_robot
             else:
                 self.places[name] = None
+                self.virtual_robots[name] = None
         return command_callback
 
     def find_meeting_point(self):
@@ -175,7 +184,11 @@ class VisualizerNode(Node):
                 if heard_name in self.robots:
                     self.draw_arrow(markers, self.robots[heard_name], self.robots[name])
                 elif self.centre is not None:
+                    # Assignment 2: one virtual robot (or the Crazyflie) for everybody
                     self.draw_arrow(markers, self.centre, self.robots[name])
+                elif self.virtual_robots[name] is not None:
+                    # Mission: the virtual robot of this robot, at the location of its task
+                    self.draw_arrow(markers, self.virtual_robots[name], self.robots[name])
         self.draw_meeting_point(markers)
         if self.centre is not None:
             self.draw_formation(markers)
