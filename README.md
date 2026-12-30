@@ -544,6 +544,8 @@ Labs 4 and 5 have one lab sheet with several assignments. Assignments 1 to 4 are
 
 All bids and schedules of the two missions are also calculated step by step, and compared with the code and the simulation: [HAND_CALCULATION_A3.md](src/consensus_auction/HAND_CALCULATION_A3.md) and [HAND_CALCULATION_A4.md](src/consensus_auction/HAND_CALCULATION_A4.md).
 
+Where the maps are defined, and how to make a new one, is in [MAP.md](MAP.md).
+
 ### Load the packages into the container
 
 You need the container `mrs_hero_container` from Lab 3. If you don't have it yet, do [Install Docker, build the image and bind the package](#install-docker-build-the-image-and-bind-the-package) first. The Lab 4 packages don't have to be bound: a script copies them into the container.
